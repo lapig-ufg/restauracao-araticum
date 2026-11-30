@@ -1,57 +1,65 @@
-name: Build and Deploy in Development - Araticum
+name: Build and Deploy in Production - Restauração Araticum
 
 on:
   push:
     branches:
-      - develop
-
-permissions:
-  contents: read
-
-concurrency:
-  group: plataforma-araticum-2-develop
-  cancel-in-progress: false
-
-env:
-  APPLICATION_NAME: plataforma-araticum-2
-  DOCKER_PATH: develop
-  IMAGE_NAME: lapig/plataforma-araticum-2
+      - main
 
 jobs:
   build:
-    name: Build and Push Docker Image
     runs-on: ubuntu-latest
+    outputs:
+      APPLICATION_NAME: ${{ steps.creat_env.outputs.APPLICATION_NAME }}
+      DOCKER_PATH: ${{ steps.creat_env.outputs.DOCKER_PATH }}
+      LAST_COMMIT_HASH: ${{ steps.creat_env.outputs.LAST_COMMIT_HASH }}
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v2
 
-      - name: Build Docker Image
-        env:
-          VITE_MAPBOX_TOKEN: ${{ vars.VITE_MAPBOX_TOKEN }}
+      - name: Define environment variables
+        id: creat_env
         run: |
-          if [ -z "$VITE_MAPBOX_TOKEN" ]; then
-            echo "::error::Configure VITE_MAPBOX_TOKEN nas variáveis do GitHub Actions."
-            exit 1
-          fi
+          set_var() {
+            echo "$1=$2" >> $GITHUB_ENV
+            echo "$1=$2" >> $GITHUB_OUTPUT
+          }
 
-          docker build \
-            -f docker/develop/Dockerfile \
-            --build-arg VITE_MAPBOX_TOKEN \
-            -t "${IMAGE_NAME}:${DOCKER_PATH}_${GITHUB_SHA}" \
-            -t "${IMAGE_NAME}:${DOCKER_PATH}_latest" \
-            .
+          set_var "DOCKER_PATH" "develop"
+          set_var "APPLICATION_NAME" "${{ github.event.repository.name }}"
+          set_var "LAST_COMMIT_HASH" "$(git log --pretty=format:%h -n 1)"
 
+      - name: Create version.json
+        run: |
+          echo "{\"commitId\":\"$LAST_COMMIT_HASH\",\"repository\":\"$APPLICATION_NAME\",\"dockerPath\":\"$DOCKER_PATH\"}" > version.json
+          cat version.json
+
+      - name: Build Server and Client
+        run: |
+          npm ci
+          npm run build
+          python -m pip install -e ./src/server
+
+      - name: Build Docker image
+        run: |
+          docker build -t lapig/$APPLICATION_NAME:${DOCKER_PATH}_${LAST_COMMIT_HASH} \
+                        -t lapig/$APPLICATION_NAME:${DOCKER_PATH}_latest \
+                        -f docker/$DOCKER_PATH/Dockerfile . --no-cache
+
+      - name: Login to Docker Registry
+        run: echo "${{ secrets.DOCKERHUB_PASS }}" | docker login -u "lapig" --password-stdin
+
+      - name: Push Image to Registry
+        run: |
+          docker push lapig/$APPLICATION_NAME:${DOCKER_PATH}_${LAST_COMMIT_HASH}
+          docker push lapig/$APPLICATION_NAME:${DOCKER_PATH}_latest
 
   deploy:
-    name: Deploy on vm1
     needs: build
     runs-on: vm1
 
     steps:
-      - name: Deploy with Zelador
+      - name: Restart Application
         run: |
-          zelador "$APPLICATION_NAME" "$DOCKER_PATH" \
-            --title="Araticum Desenvolvimento" \
-            --commit="$GITHUB_SHA" \
-            --repo="$GITHUB_REPOSITORY"
+          zelador ${{ needs.build.outputs.APPLICATION_NAME }}  ${{ needs.build.outputs.DOCKER_PATH }} \
+            --title="Araticum" --commit=${{ needs.build.outputs.LAST_COMMIT_HASH }} --repo=${{ github.repository }}     
