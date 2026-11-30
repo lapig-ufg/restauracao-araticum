@@ -3,7 +3,7 @@ name: Build and Deploy in Production - Restauração Araticum
 on:
   push:
     branches:
-      - main
+      - develop
 
 jobs:
   build:
