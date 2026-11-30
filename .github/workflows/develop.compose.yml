@@ -1,0 +1,57 @@
+name: Build and Deploy in Development - Araticum
+
+on:
+  push:
+    branches:
+      - develop
+
+permissions:
+  contents: read
+
+concurrency:
+  group: plataforma-araticum-2-develop
+  cancel-in-progress: false
+
+env:
+  APPLICATION_NAME: plataforma-araticum-2
+  DOCKER_PATH: develop
+  IMAGE_NAME: lapig/plataforma-araticum-2
+
+jobs:
+  build:
+    name: Build and Push Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Build Docker Image
+        env:
+          VITE_MAPBOX_TOKEN: ${{ vars.VITE_MAPBOX_TOKEN }}
+        run: |
+          if [ -z "$VITE_MAPBOX_TOKEN" ]; then
+            echo "::error::Configure VITE_MAPBOX_TOKEN nas variáveis do GitHub Actions."
+            exit 1
+          fi
+
+          docker build \
+            -f docker/develop/Dockerfile \
+            --build-arg VITE_MAPBOX_TOKEN \
+            -t "${IMAGE_NAME}:${DOCKER_PATH}_${GITHUB_SHA}" \
+            -t "${IMAGE_NAME}:${DOCKER_PATH}_latest" \
+            .
+
+
+  deploy:
+    name: Deploy on vm1
+    needs: build
+    runs-on: vm1
+
+    steps:
+      - name: Deploy with Zelador
+        run: |
+          zelador "$APPLICATION_NAME" "$DOCKER_PATH" \
+            --title="Araticum Desenvolvimento" \
+            --commit="$GITHUB_SHA" \
+            --repo="$GITHUB_REPOSITORY"
