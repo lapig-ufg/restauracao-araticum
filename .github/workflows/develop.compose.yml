@@ -34,17 +34,21 @@ jobs:
           echo "{\"commitId\":\"$LAST_COMMIT_HASH\",\"repository\":\"$APPLICATION_NAME\",\"dockerPath\":\"$DOCKER_PATH\"}" > version.json
           cat version.json
 
-      - name: Build Server and Client
-        run: |
-          npm ci
-          npm run build
-          python -m pip install -e ./src/server
-
       - name: Build Docker image
+        env:
+          VITE_MAPBOX_TOKEN: ${{ vars.VITE_MAPBOX_TOKEN }}
         run: |
-          docker build -t lapig/$APPLICATION_NAME:${DOCKER_PATH}_${LAST_COMMIT_HASH} \
-                        -t lapig/$APPLICATION_NAME:${DOCKER_PATH}_latest \
-                        -f docker/$DOCKER_PATH/Dockerfile . --no-cache
+          if [ -z "$VITE_MAPBOX_TOKEN" ]; then
+            echo "::error::Configure VITE_MAPBOX_TOKEN nas variáveis do GitHub Actions."
+            exit 1
+          fi
+
+          docker build --no-cache \
+            -f "docker/${DOCKER_PATH}/Dockerfile" \
+            --build-arg VITE_MAPBOX_TOKEN \
+            -t "lapig/${APPLICATION_NAME}:${DOCKER_PATH}_${LAST_COMMIT_HASH}" \
+            -t "lapig/${APPLICATION_NAME}:${DOCKER_PATH}_latest" \
+            .
 
       - name: Login to Docker Registry
         run: echo "${{ secrets.DOCKERHUB_PASS }}" | docker login -u "lapig" --password-stdin
