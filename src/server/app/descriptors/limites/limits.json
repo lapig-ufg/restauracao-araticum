@@ -1,0 +1,37 @@
+{
+  "selectedType": "estados",
+  "items": [
+    {
+      "id": "estados",
+      "label": {
+        "pt": "Estados do Brasil",
+        "en": "Brazilian States"
+      },
+      "visible": true
+    },
+    {
+      "id": "municipios",
+      "label": {
+        "pt": "Municípios do Brasil",
+        "en": "Brazilian Municipalities"
+      },
+      "visible": false
+    },
+    {
+      "id": "biomas",
+      "label": {
+        "pt": "Biomas do Brasil",
+        "en": "Brazilian Biomes"
+      },
+      "visible": false
+    },
+    {
+      "id": "limites_cartas_ibge",
+      "label": {
+        "pt": "Índice de Cartas do IBGE",
+        "en": "IBGE Map Sheet Index"
+      },
+      "visible": false
+    }
+  ]
+}

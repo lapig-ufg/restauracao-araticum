@@ -1,0 +1,47 @@
+services:
+  web-client:
+    build:
+      context: .
+      dockerfile: Dockerfile.client
+
+    command:
+      npm run dev -- --host 0.0.0.0
+
+    container_name:
+      araticum_client_app
+
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - ./src/client:/app
+      - /app/node_modules
+
+    environment:
+      VITE_API_URL: http://localhost:8000/api/v1
+
+    env_file:
+      - ./src/client/.env
+
+  web-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.server
+
+    command:
+      python -m uvicorn app.main:app
+      --host 0.0.0.0
+      --port 8000
+      --reload
+
+    container_name:
+      araticum_server_app
+
+    ports:
+      - "8000:8000"
+
+    volumes:
+      - ./src/server:/app
+
+    env_file:
+      - ./src/server/.env

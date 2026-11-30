@@ -1,0 +1,26 @@
+{
+  "id": "coordinate_grid",
+  "label": {
+    "pt": "Grade de Coordenadas",
+    "en": "Coordinate Grid"
+  },
+  "sectionLabel": {
+    "pt": "Outras Opções",
+    "en": "Other Options"
+  },
+  "type": "client-option",
+  "visible": false,
+  "showLabels": true,
+  "wrapX": false,
+  "targetSize": 120,
+  "maxLines": 100,
+  "zIndex": 1000,
+  "stroke": {
+    "color": "rgba(63, 76, 47, 0.55)",
+    "width": 1,
+    "lineDash": [
+      3,
+      5
+    ]
+  }
+}

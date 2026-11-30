@@ -1,0 +1,286 @@
+.analysis-panel {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.analysis-section {
+  overflow: hidden;
+
+  border: 1px solid
+    rgba(63, 76, 47, 0.16);
+  border-radius: 0.5rem;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 2px 8px
+    rgba(25, 35, 20, 0.08);
+}
+
+.analysis-section-header {
+  padding: 0.7rem 0.85rem;
+
+  background: #63714f;
+  color: #ffffff;
+
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.analysis-section-content {
+  display: grid;
+  gap: 0.75rem;
+
+  padding: 0.85rem;
+}
+
+.analysis-upload-zone {
+  display: flex;
+  min-height: 10.5rem;
+  padding: 1rem;
+
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+
+  border: 2px dashed #63714f;
+  border-radius: 0.45rem;
+
+  background:
+    rgba(250, 249, 239, 0.65);
+
+  color: #4b4f55;
+  text-align: center;
+
+  cursor: pointer;
+
+  transition:
+    border-color 140ms ease,
+    background-color 140ms ease,
+    transform 140ms ease;
+}
+
+.analysis-upload-zone:hover,
+.analysis-upload-zone:focus-visible,
+.analysis-upload-zone.is-dragging {
+  border-color: #8c9e27;
+  background: #f6f8e8;
+  transform: translateY(-1px);
+}
+
+.analysis-upload-zone.is-loading {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.analysis-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+
+  white-space: nowrap;
+}
+
+.analysis-upload-icon {
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: 1;
+
+  color: #555b61;
+}
+
+.analysis-upload-zone strong {
+  font-size: 0.88rem;
+}
+
+.analysis-upload-zone span,
+.analysis-upload-zone small {
+  font-size: 0.78rem;
+}
+
+.analysis-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  color: #777d73;
+
+  font-size: 0.75rem;
+}
+
+.analysis-divider::before,
+.analysis-divider::after {
+  content: '';
+
+  height: 1px;
+  flex: 1;
+
+  background:
+    rgba(63, 76, 47, 0.18);
+}
+
+.analysis-primary-button,
+.analysis-secondary-button {
+  min-height: 2.45rem;
+  padding: 0.55rem 0.85rem;
+
+  border-radius: 0.4rem;
+
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.analysis-primary-button {
+  border: 1px solid #63714f;
+
+  background: #63714f;
+  color: #ffffff;
+}
+
+.analysis-primary-button:hover:not(
+  :disabled
+) {
+  background: #31342f;
+}
+
+.analysis-secondary-button {
+  border: 1px solid
+    rgba(63, 76, 47, 0.35);
+
+  background: #ffffff;
+  color: #3f4c2f;
+}
+
+.analysis-secondary-button:hover:not(
+  :disabled
+) {
+  background: #f1f4e8;
+}
+
+.analysis-primary-button:disabled,
+.analysis-secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.analysis-primary-button:focus-visible,
+.analysis-secondary-button:focus-visible,
+.analysis-token-input:focus-visible {
+  outline: 2px solid #d5a91b;
+  outline-offset: 2px;
+}
+
+.analysis-help,
+.analysis-future-note {
+  margin: 0;
+
+  color: #62685f;
+
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.analysis-summary {
+  display: grid;
+  gap: 0.45rem;
+
+  margin: 0;
+}
+
+.analysis-summary > div {
+  display: grid;
+  grid-template-columns:
+    minmax(6rem, 0.7fr)
+    minmax(0, 1.3fr);
+  gap: 0.6rem;
+
+  padding-bottom: 0.4rem;
+
+  border-bottom: 1px solid
+    rgba(63, 76, 47, 0.12);
+}
+
+.analysis-summary dt {
+  color: #646a61;
+
+  font-size: 0.75rem;
+}
+
+.analysis-summary dd {
+  min-width: 0;
+  margin: 0;
+
+  overflow-wrap: anywhere;
+
+  color: #252921;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.analysis-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.analysis-message {
+  margin: 0;
+  padding: 0.65rem;
+
+  border-radius: 0.35rem;
+
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.analysis-message.is-error {
+  border: 1px solid
+    rgba(161, 38, 34, 0.25);
+
+  background: #fff3f2;
+  color: #a12622;
+}
+
+.analysis-message.is-info {
+  border: 1px solid
+    rgba(71, 104, 43, 0.22);
+
+  background: #f3f8ed;
+  color: #3f642c;
+}
+
+.analysis-token-label {
+  display: grid;
+  gap: 0.35rem;
+
+  color: #4e554a;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.analysis-token-input {
+  width: 100%;
+  min-height: 2.5rem;
+
+  padding: 0.55rem 0.65rem;
+
+  border: 1px solid
+    rgba(63, 76, 47, 0.28);
+  border-radius: 0.4rem;
+
+  background: #ffffff;
+
+  font: inherit;
+  font-size: 0.8rem;
+}

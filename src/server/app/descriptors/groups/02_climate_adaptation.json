@@ -1,0 +1,130 @@
+{
+  "idGroup": "climate_adaptation",
+  "labelGroup": {
+    "pt": "Adaptação climática",
+    "en": "Climate adaptation"
+  },
+  "groupExpanded": false,
+  "layers": [
+    {
+      "idLayer": "anacardium_humile",
+      "labelLayer": {
+        "pt": "Cajuzinho-do-cerrado (Anacardium humile)",
+        "en": "Cajuzinho-do-cerrado (Anacardium humile)"
+      },
+      "visible": false,
+      "selectedType": "anacardium_humile",
+      "types": [
+        "anacardium_humile"
+      ]
+    },
+    {
+      "idLayer": "annona_crassiflora",
+      "labelLayer": {
+        "pt": "Araticum (Annona crassiflora)",
+        "en": "Araticum (Annona crassiflora)"
+      },
+      "visible": false,
+      "selectedType": "annona_crassiflora",
+      "types": [
+        "annona_crassiflora"
+      ]
+    },
+    {
+      "idLayer": "attalea_speciosa",
+      "labelLayer": {
+        "pt": "Babaçu (Attalea speciosa)",
+        "en": "Babaçu (Attalea speciosa)"
+      },
+      "visible": false,
+      "selectedType": "attalea_speciosa",
+      "types": [
+        "attalea_speciosa"
+      ]
+    },
+    {
+      "idLayer": "byrsonima_crassifolia",
+      "labelLayer": {
+        "pt": "Murici (Byrsonima crassifolia)",
+        "en": "Murici (Byrsonima crassifolia)"
+      },
+      "visible": false,
+      "selectedType": "byrsonima_crassifolia",
+      "types": [
+        "byrsonima_crassifolia"
+      ]
+    },
+    {
+      "idLayer": "caryocar_brasiliense",
+      "labelLayer": {
+        "pt": "Pequi (Caryocar brasiliense)",
+        "en": "Pequi (Caryocar brasiliense)"
+      },
+      "visible": false,
+      "selectedType": "caryocar_brasiliense",
+      "types": [
+        "caryocar_brasiliense"
+      ]
+    },
+    {
+      "idLayer": "dipteryx_alata",
+      "labelLayer": {
+        "pt": "Baru (Dipteryx alata)",
+        "en": "Baru (Dipteryx alata)"
+      },
+      "visible": false,
+      "selectedType": "dipteryx_alata",
+      "types": [
+        "dipteryx_alata"
+      ]
+    },
+    {
+      "idLayer": "eugenia_dysenterica",
+      "labelLayer": {
+        "pt": "Cagaita (Eugenia dysenterica)",
+        "en": "Cagaita (Eugenia dysenterica)"
+      },
+      "visible": false,
+      "selectedType": "eugenia_dysenterica",
+      "types": [
+        "eugenia_dysenterica"
+      ]
+    },
+    {
+      "idLayer": "hancornia_speciosa",
+      "labelLayer": {
+        "pt": "Mangaba (Hancornia speciosa)",
+        "en": "Mangaba (Hancornia speciosa)"
+      },
+      "visible": false,
+      "selectedType": "hancornia_speciosa",
+      "types": [
+        "hancornia_speciosa"
+      ]
+    },
+    {
+      "idLayer": "syagrus_oleracea",
+      "labelLayer": {
+        "pt": "Guariroba (Syagrus oleracea)",
+        "en": "Guariroba (Syagrus oleracea)"
+      },
+      "visible": false,
+      "selectedType": "syagrus_oleracea",
+      "types": [
+        "syagrus_oleracea"
+      ]
+    },
+    {
+      "idLayer": "syngonanthus_nitens",
+      "labelLayer": {
+        "pt": "Capim-dourado (Syngonanthus nitens)",
+        "en": "Capim-dourado (Syngonanthus nitens)"
+      },
+      "visible": false,
+      "selectedType": "syngonanthus_nitens",
+      "types": [
+        "syngonanthus_nitens"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+.panel-icon-button {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--sidebar-green);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: var(--sidebar-green);
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.panel-icon-button svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.panel-icon-button:hover,
+.panel-icon-button:focus-visible {
+  color: var(--sidebar-green-dark);
+  background: white;
+  outline: 2px solid #c9d1bd;
+  outline-offset: 2px;
+}
+
+.panel-icon-button--close {
+  width: 34px;
+  height: 34px;
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel-icon-button {
+    transition: none;
+  }
+}

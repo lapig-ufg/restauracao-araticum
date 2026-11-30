@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Araticum</title>
+  </head>
+
+  <body>
+    <main id="app-shell">
+      <div id="left-sidebar-root" class="sidebar-root"></div>
+
+      <div id="map">
+        <div class="coordinates">
+          <div class="coordinates-main">
+            <div
+              id="coordinate-tooltip"
+              class="coordinate-tooltip"
+              role="tooltip"
+            >
+              Buscar ponto
+            </div>
+
+            <div class="coordinates-container">
+              <button
+                id="coordinate-search-button"
+                class="coordinate-search-button"
+                type="button"
+                data-i18n-aria-label="map.coordinate_search"
+                aria-expanded="false"
+                aria-controls="coordinate-search-panel"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="30"
+                  height="30"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                  <path d="M14.916 11.707a3 3 0 1 0 -2.916 2.293"></path>
+                  <path d="M11.991 21.485a1.994 1.994 0 0 1 -1.404 -.585l-4.244 -4.243a8 8 0 1 1 13.651 -5.351"></path>
+                  <path d="M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"></path>
+                  <path d="M20.2 20.2l1.8 1.8"></path>
+                </svg>
+              </button>
+
+              <div
+                id="coordinates-label"
+                class="mouse-position"
+                aria-live="polite"
+              ></div>
+            </div>
+          </div>
+
+          <form
+            id="coordinate-search-panel"
+            class="coordinate-search-panel"
+            hidden
+          >
+            <div class="coordinate-fields">
+              <label class="sr-only" for="coordinate-longitude">
+                Longitude
+              </label>
+
+              <input
+                id="coordinate-longitude"
+                class="coordinate-input"
+                name="longitude"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                min="-180"
+                max="180"
+                placeholder="Longitude"
+                autocomplete="off"
+              >
+
+              <label class="sr-only" for="coordinate-latitude">
+                Latitude
+              </label>
+
+              <input
+                id="coordinate-latitude"
+                class="coordinate-input"
+                name="latitude"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                min="-90"
+                max="90"
+                placeholder="Latitude"
+                autocomplete="off"
+              >
+
+              <button
+                class="coordinate-submit-button"
+                type="submit"
+                data-i18n-title="map.find_point"
+                data-i18n-aria-label="map.find_point"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2V6"></path>
+                  <path d="M12 18V22"></path>
+                  <path d="M2 12H6"></path>
+                  <path d="M18 12H22"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div
+              id="coordinate-search-error"
+              class="coordinate-search-error"
+              role="alert"
+            ></div>
+          </form>
+        </div>
+
+        <div
+          id="scale-line-container"
+          class="scale-line-container"
+          data-i18n-aria-label="map.scale"
+        ></div>
+
+        <div id="legend-root" class="legend-root"></div>
+      </div>
+
+      <div id="right-sidebar-root" class="right-sidebar-root"></div>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

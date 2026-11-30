@@ -1,0 +1,87 @@
+.legend-root {
+  position: absolute;
+  right: 18px;
+  bottom: 44px;
+  z-index: 900;
+  pointer-events: none;
+}
+
+.legend-panel {
+  width: 270px;
+  max-height: 52vh;
+  overflow: hidden;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 3px 14px rgb(0 0 0 / 28%);
+  pointer-events: auto;
+}
+
+.legend-header {
+  min-height: 42px;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  background: #3f4c2f;
+}
+
+.legend-header h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.legend-header button {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  color: white;
+  background: transparent;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+.legend-content {
+  max-height: calc(52vh - 42px);
+  padding: 8px;
+  overflow: auto;
+}
+
+.legend-item + .legend-item {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.legend-item h3 {
+  margin: 0 0 7px;
+  color: #444;
+  font-size: 14px;
+}
+
+.legend-item img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.legend-message {
+  margin: 4px 0;
+  color: #777;
+  font-size: 12px;
+}
+
+.legend-panel.is-collapsed {
+  width: 150px;
+}
+
+@media (max-width: 720px) {
+  .legend-root {
+    right: 8px;
+    bottom: 34px;
+  }
+
+  .legend-panel {
+    width: min(250px, calc(100vw - 90px));
+  }
+}

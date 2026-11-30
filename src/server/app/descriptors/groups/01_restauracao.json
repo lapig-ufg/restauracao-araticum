@@ -1,0 +1,34 @@
+{
+  "idGroup": "restauracao",
+  "labelGroup": {
+    "pt": "Restauração",
+    "en": "Restoration"
+  },
+  "groupExpanded": true,
+  "layers": [
+    {
+      "idLayer": "restauracao_araticum",
+      "labelLayer": {
+        "pt": "Áreas em restauração",
+        "en": "Restoration Areas"
+      },
+      "visible": true,
+      "selectedType": "araticum_restauracao_2026",
+      "types": [
+        "araticum_restauracao_2026"
+      ]
+    },
+    {
+      "idLayer": "projetos_araticum",
+      "labelLayer": {
+        "pt": "Membros Araticum",
+        "en": "Araticum Members"
+      },
+      "visible": false,
+      "selectedType": "or_cerrado_iniciativas_2022_araticum",
+      "types": [
+        "or_cerrado_iniciativas_2022_araticum"
+      ]
+    }
+  ]
+}

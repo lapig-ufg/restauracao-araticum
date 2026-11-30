@@ -1,0 +1,622 @@
+{
+  "analysis.approximate_area": {
+    "pt": "Área aproximada",
+    "en": "Approximate area"
+  },
+  "analysis.area": {
+    "pt": "Área de interesse",
+    "en": "Area of interest"
+  },
+  "analysis.choose_file": {
+    "pt": "Escolha um arquivo",
+    "en": "Choose a file"
+  },
+  "analysis.current_geometry": {
+    "pt": "Geometria atual",
+    "en": "Current geometry"
+  },
+  "analysis.draw": {
+    "pt": "Desenhar no mapa",
+    "en": "Draw on the map"
+  },
+  "analysis.draw_help": {
+    "pt": "Clique no mapa para adicionar os vértices. Clique no primeiro ponto para fechar o polígono.",
+    "en": "Click the map to add vertices. Click the first point to close the polygon."
+  },
+  "analysis.drawing": {
+    "pt": "Desenhando no mapa...",
+    "en": "Drawing on the map..."
+  },
+  "analysis.drawing_source": {
+    "pt": "Desenho no mapa",
+    "en": "Map drawing"
+  },
+  "analysis.drop_file": {
+    "pt": "ou arraste o arquivo aqui",
+    "en": "or drop the file here"
+  },
+  "analysis.file": {
+    "pt": "Arquivo",
+    "en": "File"
+  },
+  "analysis.formats": {
+    "pt": ".zip ou .kml",
+    "en": ".zip or .kml"
+  },
+  "analysis.geometry": {
+    "pt": "Geometria",
+    "en": "Geometry"
+  },
+  "analysis.indicators_pending": {
+    "pt": "A conexão com os indicadores será feita na próxima etapa.",
+    "en": "Indicators will be connected in a later update."
+  },
+  "analysis.invalid_format": {
+    "pt": "Formato não suportado. Envie um arquivo .kml ou .zip.",
+    "en": "Unsupported format. Upload a .kml or .zip file."
+  },
+  "analysis.invalid_geometry": {
+    "pt": "A geometria não contém polígonos válidos.",
+    "en": "The geometry contains no valid polygons."
+  },
+  "analysis.kml_size": {
+    "pt": "O arquivo KML deve ter no máximo 10 MB.",
+    "en": "The KML file must be 10 MB or smaller."
+  },
+  "analysis.kml_source": {
+    "pt": "Arquivo KML",
+    "en": "KML file"
+  },
+  "analysis.label": {
+    "pt": "Análises de polígonos",
+    "en": "Polygon analysis"
+  },
+  "analysis.load_error": {
+    "pt": "Não foi possível carregar a geometria.",
+    "en": "Unable to load the geometry."
+  },
+  "analysis.loading": {
+    "pt": "Carregando geometria...",
+    "en": "Loading geometry..."
+  },
+  "analysis.polygons": {
+    "pt": "Polígonos",
+    "en": "Polygons"
+  },
+  "analysis.restore": {
+    "pt": "Recuperar análise",
+    "en": "Retrieve analysis"
+  },
+  "analysis.retrieve": {
+    "pt": "Recuperar",
+    "en": "Retrieve"
+  },
+  "analysis.run": {
+    "pt": "Analisar",
+    "en": "Analyze"
+  },
+  "analysis.shapefile_source": {
+    "pt": "Shapefile ZIP",
+    "en": "Zipped shapefile"
+  },
+  "analysis.source": {
+    "pt": "Origem",
+    "en": "Source"
+  },
+  "analysis.token": {
+    "pt": "Token de acesso",
+    "en": "Access token"
+  },
+  "analysis.token_pending": {
+    "pt": "A recuperação por token será conectada na próxima etapa.",
+    "en": "Token retrieval will be connected in a later update."
+  },
+  "analysis.token_placeholder": {
+    "pt": "Token de acesso (apenas números)",
+    "en": "Access token (numbers only)"
+  },
+  "analysis.unavailable": {
+    "pt": "O controlador de análises não foi inicializado.",
+    "en": "The analysis tool is not available."
+  },
+  "analysis.zip_size": {
+    "pt": "O arquivo ZIP deve ter no máximo 50 MB.",
+    "en": "The ZIP file must be 50 MB or smaller."
+  },
+  "app.development": {
+    "pt": "desenvolvimento",
+    "en": "development"
+  },
+  "app.error": {
+    "pt": "Não foi possível carregar a plataforma.",
+    "en": "Unable to load the platform."
+  },
+  "app.loading": {
+    "pt": "Carregando camadas...",
+    "en": "Loading layers..."
+  },
+  "app.title": {
+    "pt": "Plataforma Araticum",
+    "en": "Araticum Platform"
+  },
+  "common.not_available": {
+    "pt": "Não informado",
+    "en": "Not specified"
+  },
+  "common.not_available_feminine": {
+    "pt": "Não informada",
+    "en": "Not specified"
+  },
+  "common.or": {
+    "pt": "ou",
+    "en": "or"
+  },
+  "common.remove": {
+    "pt": "Remover",
+    "en": "Remove"
+  },
+  "common.retry": {
+    "pt": "Tentar novamente",
+    "en": "Try again"
+  },
+  "controls.clear": {
+    "pt": "Apagar geometrias desenhadas",
+    "en": "Clear drawn geometries"
+  },
+  "controls.compare": {
+    "pt": "Swipe: comparar camadas",
+    "en": "Swipe: compare layers"
+  },
+  "controls.draw": {
+    "pt": "Desenhar área",
+    "en": "Draw area"
+  },
+  "controls.fullscreen": {
+    "pt": "Alternar tela cheia",
+    "en": "Toggle full screen"
+  },
+  "controls.measure": {
+    "pt": "Medir distância",
+    "en": "Measure distance"
+  },
+  "controls.measureArea": {
+    "pt": "Medir área",
+    "en": "Measure area"
+  },
+  "controls.point": {
+    "pt": "Inserir ponto",
+    "en": "Insert point"
+  },
+  "controls.reset_zoom": {
+    "pt": "Voltar ao zoom inicial",
+    "en": "Reset zoom"
+  },
+  "controls.title": {
+    "pt": "Ferramentas do mapa",
+    "en": "Map tools"
+  },
+  "controls.zoom_in": {
+    "pt": "Aumentar zoom",
+    "en": "Zoom in"
+  },
+  "controls.zoom_out": {
+    "pt": "Diminuir zoom",
+    "en": "Zoom out"
+  },
+  "downloads.download": {
+    "pt": "Baixar {format}",
+    "en": "Download {format}"
+  },
+  "downloads.failed": {
+    "pt": "Não foi possível gerar o arquivo.",
+    "en": "Unable to generate the file."
+  },
+  "downloads.preparing": {
+    "pt": "Preparando o arquivo...",
+    "en": "Preparing the file..."
+  },
+  "downloads.preparing_short": {
+    "pt": "Preparando...",
+    "en": "Preparing..."
+  },
+  "downloads.started": {
+    "pt": "Download iniciado: {filename}",
+    "en": "Download started: {filename}"
+  },
+  "left_sidebar.filter": {
+    "pt": "Filtro",
+    "en": "Filter"
+  },
+  "left_sidebar.layer.metadata": {
+    "pt": "Ver metadados",
+    "en": "View metadata"
+  },
+  "left_sidebar.metadata_for": {
+    "pt": "Ver metadados de {layer}",
+    "en": "View metadata for {layer}"
+  },
+  "left_sidebar.opacity": {
+    "pt": "Opacidade",
+    "en": "Opacity"
+  },
+  "left_sidebar.select_type": {
+    "pt": "Selecionar tipo de {layer}",
+    "en": "Select type for {layer}"
+  },
+  "left_sidebar.type": {
+    "pt": "Tipo",
+    "en": "Type"
+  },
+  "legend.collapse": {
+    "pt": "Recolher legenda",
+    "en": "Collapse legend"
+  },
+  "legend.expand": {
+    "pt": "Abrir legenda",
+    "en": "Expand legend"
+  },
+  "legend.layer": {
+    "pt": "Legenda da camada {layer}",
+    "en": "Legend for {layer}"
+  },
+  "legend.legend": {
+    "pt": "Legenda",
+    "en": "Legend"
+  },
+  "legend.unavailable": {
+    "pt": "Legenda indisponível.",
+    "en": "Legend unavailable."
+  },
+  "legend.unconfigured": {
+    "pt": "Serviço de legenda não configurado.",
+    "en": "Legend service is not configured."
+  },
+  "map.coordinate_search": {
+    "pt": "Buscar ponto por coordenadas",
+    "en": "Search by coordinates"
+  },
+  "map.find_point": {
+    "pt": "Localizar ponto",
+    "en": "Find point"
+  },
+  "map.invalid_coordinates": {
+    "pt": "Informe coordenadas numéricas válidas.",
+    "en": "Enter valid numeric coordinates."
+  },
+  "map.scale": {
+    "pt": "Escala do mapa",
+    "en": "Map scale"
+  },
+  "menu.analysis": {
+    "pt": "Análises",
+    "en": "Analysis"
+  },
+  "menu.close": {
+    "pt": "Fechar painel",
+    "en": "Close panel"
+  },
+  "menu.layers": {
+    "pt": "Camadas",
+    "en": "Layers"
+  },
+  "menu.navigation": {
+    "pt": "Navegação do mapa",
+    "en": "Map navigation"
+  },
+  "menu.options": {
+    "pt": "Opções",
+    "en": "Options"
+  },
+  "menu.partner_logos": {
+    "pt": "Marcas institucionais",
+    "en": "Partner logos"
+  },
+  "menu.statistics": {
+    "pt": "Estatísticas",
+    "en": "Statistics"
+  },
+  "metadata.close": {
+    "pt": "Fechar metadados",
+    "en": "Close metadata"
+  },
+  "metadata.empty": {
+    "pt": "Esta camada não possui metadados disponíveis.",
+    "en": "No metadata is available for this layer."
+  },
+  "metadata.fallback_title": {
+    "pt": "Informação",
+    "en": "Information"
+  },
+  "metadata.no_description": {
+    "pt": "Não informado.",
+    "en": "Not specified."
+  },
+  "metadata.title": {
+    "pt": "Informações da camada",
+    "en": "Layer information"
+  },
+  "options.basemaps": {
+    "pt": "Mapas Base",
+    "en": "Basemaps"
+  },
+  "options.boundaries": {
+    "pt": "Limites",
+    "en": "Boundaries"
+  },
+  "options.coordinate_grid": {
+    "pt": "Grade de Coordenadas",
+    "en": "Coordinate grid"
+  },
+  "options.other": {
+    "pt": "Outras Opções",
+    "en": "Other options"
+  },
+  "popup.close": {
+    "pt": "Fechar popup",
+    "en": "Close information window"
+  },
+  "popup.empty": {
+    "pt": "Nenhuma informação encontrada neste ponto.",
+    "en": "No information found at this location."
+  },
+  "popup.error": {
+    "pt": "Não foi possível consultar as informações.",
+    "en": "Unable to retrieve feature information."
+  },
+  "popup.loading": {
+    "pt": "Consultando informações...",
+    "en": "Loading feature information..."
+  },
+  "popup.title": {
+    "pt": "INFORMAÇÕES DA REGIÃO SELECIONADA",
+    "en": "SELECTED REGION INFORMATION"
+  },
+  "popup.unconfigured": {
+    "pt": "Serviço de consulta não configurado.",
+    "en": "The feature information service is not configured."
+  },
+  "statistics.araticum": {
+    "pt": "ARATICUM - Organização para preservação ambiental - Rede Colaborativa e Multisetorial em prol da restauração em larga escala do bioma Cerrado.",
+    "en": "ARATICUM is a collaborative, multisector network that promotes large-scale restoration of the Cerrado biome."
+  },
+  "statistics.area_by_method": {
+    "pt": "Área de Restauração por Método",
+    "en": "Restoration area by method"
+  },
+  "statistics.biome": {
+    "pt": "Bioma",
+    "en": "Biome"
+  },
+  "statistics.chart_empty": {
+    "pt": "Não há dados suficientes para gerar o gráfico.",
+    "en": "There is not enough data to generate the chart."
+  },
+  "statistics.chart_label": {
+    "pt": "Proporção da área de restauração por método",
+    "en": "Share of restoration area by method"
+  },
+  "statistics.close": {
+    "pt": "Fechar estatísticas",
+    "en": "Close statistics"
+  },
+  "statistics.error": {
+    "pt": "Não foi possível carregar as estatísticas.",
+    "en": "Unable to load statistics."
+  },
+  "statistics.export_csv": {
+    "pt": "Exportar ranking em CSV",
+    "en": "Export ranking as CSV"
+  },
+  "statistics.general": {
+    "pt": "Informações Gerais",
+    "en": "General information"
+  },
+  "statistics.hectares": {
+    "pt": "Área (ha)",
+    "en": "Area (ha)"
+  },
+  "statistics.initiative": {
+    "pt": "Iniciativa",
+    "en": "Initiative"
+  },
+  "statistics.initiatives": {
+    "pt": "Iniciativas",
+    "en": "Initiatives"
+  },
+  "statistics.instagram": {
+    "pt": "Instagram da Rede Araticum",
+    "en": "Araticum Network on Instagram"
+  },
+  "statistics.instagram_link": {
+    "pt": "(Clique aqui!)",
+    "en": "(Visit Instagram)"
+  },
+  "statistics.loading": {
+    "pt": "Carregando estatísticas...",
+    "en": "Loading statistics..."
+  },
+  "statistics.no_information": {
+    "pt": "Sem informação",
+    "en": "No information"
+  },
+  "statistics.no_initiatives": {
+    "pt": "Nenhuma iniciativa encontrada para a região.",
+    "en": "No initiatives found for this region."
+  },
+  "statistics.no_methods": {
+    "pt": "Nenhum método encontrado para a região.",
+    "en": "No methods found for this region."
+  },
+  "statistics.note": {
+    "pt": "Obs.",
+    "en": "Note"
+  },
+  "statistics.of_cerrado": {
+    "pt": "do Cerrado",
+    "en": "of the Cerrado"
+  },
+  "statistics.polygon_count": {
+    "pt": "Quantidade de polígonos",
+    "en": "Polygon count"
+  },
+  "statistics.preparing": {
+    "pt": "Preparando estatísticas...",
+    "en": "Preparing statistics..."
+  },
+  "statistics.print": {
+    "pt": "Imprimir relatório",
+    "en": "Print report"
+  },
+  "statistics.proportion_intro": {
+    "pt": "Os Projetos ligados à Rede Araticum declaram uma área de Restauração equivalente a",
+    "en": "Araticum Network projects report a restoration area of"
+  },
+  "statistics.proportion_methods": {
+    "pt": "distribuída entre estes métodos:",
+    "en": "across the following methods:"
+  },
+  "statistics.proportions": {
+    "pt": "Análise de Proporção",
+    "en": "Proportion analysis"
+  },
+  "statistics.rank": {
+    "pt": "Posição",
+    "en": "Rank"
+  },
+  "statistics.rankings": {
+    "pt": "Rankings de Áreas Restauradas",
+    "en": "Restored area rankings"
+  },
+  "statistics.region_area": {
+    "pt": "Área da Região",
+    "en": "Region area"
+  },
+  "statistics.restoration_area": {
+    "pt": "Área de Restauração (ARATICUM) (ha)",
+    "en": "Restoration area (ARATICUM) (ha)"
+  },
+  "statistics.source": {
+    "pt": "Fonte",
+    "en": "Source"
+  },
+  "swipe.both": {
+    "pt": "Ambos os lados",
+    "en": "Both sides"
+  },
+  "swipe.close": {
+    "pt": "Fechar Swipe",
+    "en": "Close Swipe"
+  },
+  "swipe.close_help": {
+    "pt": "Fechar ajuda",
+    "en": "Close help"
+  },
+  "swipe.divider": {
+    "pt": "Régua de comparação",
+    "en": "Comparison slider"
+  },
+  "swipe.empty_left": {
+    "pt": "Nenhuma camada ativa disponível para este lado.",
+    "en": "No active layers available for this side."
+  },
+  "swipe.empty_query": {
+    "pt": "Nenhuma camada consultável na comparação.",
+    "en": "No queryable layers in this comparison."
+  },
+  "swipe.eyebrow": {
+    "pt": "Informações da ferramenta",
+    "en": "Tool information"
+  },
+  "swipe.help": {
+    "pt": "Como usar o Swipe",
+    "en": "How to use Swipe"
+  },
+  "swipe.help_both": {
+    "pt": "Busque ou arraste uma camada para esta seção para exibi-la no mapa inteiro, independentemente da posição da régua. Use × para retirá-la da comparação.",
+    "en": "Search for a layer or drag it to this section to show it across the map, regardless of the slider position. Use × to remove it from the comparison."
+  },
+  "swipe.help_divider": {
+    "pt": "Arraste a régua no mapa para comparar as camadas da esquerda com as da direita.",
+    "en": "Drag the slider on the map to compare layers on the left and right."
+  },
+  "swipe.help_left": {
+    "pt": "As camadas que já estão ativas começam deste lado. Use o interruptor ao lado do nome para ocultar ou voltar a exibir a camada durante a comparação.",
+    "en": "Active layers start on this side. Use the switch next to a layer name to hide or show it during the comparison."
+  },
+  "swipe.help_move": {
+    "pt": "Arraste uma camada entre as seções ou use as setas para movê-la entre esquerda e direita. Ao fechar o Swipe, as camadas voltam a seguir a visibilidade da barra lateral.",
+    "en": "Drag a layer between sections or use the arrows to move it between the left and right sides. When you close Swipe, layer visibility follows the sidebar again."
+  },
+  "swipe.help_query": {
+    "pt": "Clique no mapa para ver as informações das camadas visíveis que têm a consulta ligada. Quando duas camadas se sobrepõem, desligue a consulta de uma delas para ver as informações da outra. A camada continua desenhada no mapa.",
+    "en": "Click the map to see information for visible layers with queries enabled. If two layers overlap, turn off queries for one to see the other layer’s information. The layer remains visible on the map."
+  },
+  "swipe.help_right": {
+    "pt": "Busque uma camada pelo nome e selecione um resultado para exibi-la só à direita da régua. Use × para retirá-la da comparação.",
+    "en": "Search for a layer by name and select a result to show it only to the right of the slider. Use × to remove it from the comparison."
+  },
+  "swipe.layers_both": {
+    "pt": "Camadas nos dois lados",
+    "en": "Layers on both sides"
+  },
+  "swipe.layers_right": {
+    "pt": "Camadas adicionadas à direita",
+    "en": "Layers on the right"
+  },
+  "swipe.left": {
+    "pt": "Lado esquerdo",
+    "en": "Left side"
+  },
+  "swipe.move": {
+    "pt": "Mover camadas",
+    "en": "Move layers"
+  },
+  "swipe.move_left": {
+    "pt": "Mover {layer} para a esquerda",
+    "en": "Move {layer} to the left"
+  },
+  "swipe.move_right": {
+    "pt": "Mover {layer} para a direita",
+    "en": "Move {layer} to the right"
+  },
+  "swipe.no_results": {
+    "pt": "Nenhuma camada encontrada.",
+    "en": "No layers found."
+  },
+  "swipe.position": {
+    "pt": "Posição da comparação de camadas",
+    "en": "Layer comparison position"
+  },
+  "swipe.query": {
+    "pt": "Consulta por clique",
+    "en": "Click to identify"
+  },
+  "swipe.query_layer": {
+    "pt": "Consultar polígonos de {layer}",
+    "en": "Identify polygons in {layer}"
+  },
+  "swipe.remove_layer": {
+    "pt": "Retirar {layer} da comparação",
+    "en": "Remove {layer} from comparison"
+  },
+  "swipe.results": {
+    "pt": "Resultados da busca",
+    "en": "Search results"
+  },
+  "swipe.right": {
+    "pt": "Lado direito",
+    "en": "Right side"
+  },
+  "swipe.search": {
+    "pt": "Buscar camada por nome",
+    "en": "Search for a layer by name"
+  },
+  "swipe.search_both": {
+    "pt": "Buscar camada para os dois lados",
+    "en": "Search for a layer for both sides"
+  },
+  "swipe.search_right": {
+    "pt": "Buscar camada para o lado direito",
+    "en": "Search for a layer for the right side"
+  }
+}

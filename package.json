@@ -1,0 +1,18 @@
+{
+  "name": "plataforma-araticum-2",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+  "src/client"
+  ],
+  "scripts": {
+    "dev": "npm run dev:client",
+    "dev:client": "npm --prefix src/client run dev",
+    "dev:server": "src\\server\\.venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --port 8000 --app-dir src/server",
+    "dev:web": "npm run dev:client",
+    "dev:api": "npm run dev:server",
+    "build": "npm run build:client",
+    "build:client": "npm --prefix src/client run build",
+    "preview:client": "npm --prefix src/client run preview"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "selectedType": "mapbox",
+  "items": [
+    {
+      "id": "mapbox",
+      "label": {
+        "pt": "Geopolítico",
+        "en": "Geopolitical"
+      },
+      "provider": "mapbox",
+      "style": "light-v11",
+      "visible": true,
+      "requiresToken": true
+    },
+    {
+      "id": "mapbox-dark",
+      "label": {
+        "pt": "Geopolítico Dark",
+        "en": "Dark Geopolitical"
+      },
+      "provider": "mapbox",
+      "style": "dark-v11",
+      "visible": false,
+      "requiresToken": true
+    },
+    {
+      "id": "google-roads",
+      "label": {
+        "pt": "Google Roads",
+        "en": "Google Roads"
+      },
+      "provider": "google",
+      "style": "roadmap",
+      "visible": false,
+      "requiresToken": false
+    }
+  ]
+}

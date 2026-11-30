@@ -1,0 +1,22 @@
+{
+  "idGroup": "reflorestamento",
+  "labelGroup": {
+    "pt": "Reflorestamento",
+    "en": "Reforestation"
+  },
+  "groupExpanded": false,
+  "layers": [
+    {
+      "idLayer": "floresta_plantada",
+      "labelLayer": {
+        "pt": "Floresta Plantada - MapBiomas",
+        "en": "Planted Forest - MapBiomas"
+      },
+      "visible": false,
+      "selectedType": "floresta_plantada_mapbiomas",
+      "types": [
+        "floresta_plantada_mapbiomas"
+      ]
+    }
+  ]
+}

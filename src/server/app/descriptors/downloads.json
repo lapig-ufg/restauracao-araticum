@@ -1,0 +1,124 @@
+{
+  "layers": {
+    "geo_car_imovel": {
+      "valueType": "geo_car_imovel",
+      "layerTypeName": "geo_car_imovel",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": true,
+        "raster": false
+      }
+    },
+    "reserva_legal_br": {
+      "valueType": "reserva_legal_br",
+      "layerTypeName": "reserva_legal_br",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": true,
+        "raster": false
+      }
+    },
+    "unidades_planejamento_hidrico": {
+      "valueType": "unidades_planejamento_hidrico",
+      "layerTypeName": "unidades_planejamento_hidrico",
+      "formats": {
+        "csv": true,
+        "shp": false,
+        "gpkg": true,
+        "raster": false
+      }
+    },
+    "limites_terras_indigenas_2026": {
+      "valueType": "limites_terras_indigenas",
+      "layerTypeName": "limites_terras_indigenas",
+      "formats": {
+        "csv": true,
+        "shp": true,
+        "gpkg": true,
+        "raster": false
+      }
+    },
+    "assentamentos_2026": {
+      "valueType": "assentamentos",
+      "layerTypeName": "assentamentos",
+      "formats": {
+        "csv": true,
+        "shp": false,
+        "gpkg": true,
+        "raster": false
+      }
+    },
+    "areas_quilombolas_2026": {
+      "valueType": "areas_quilombolas",
+      "layerTypeName": "areas_quilombolas",
+      "formats": {
+        "csv": true,
+        "shp": true,
+        "gpkg": true,
+        "raster": false
+      }
+    },
+    "pa_br_unidades_conservacao_PI_2026": {
+      "valueType": "pa_br_unidades_conservacao_PI",
+      "layerTypeName": "pa_br_unidades_conservacao_PI",
+      "formats": {
+        "csv": true,
+        "shp": false,
+        "gpkg": true,
+        "raster": false
+      }
+    },
+    "pa_br_unidades_conservacao_US_2026": {
+      "valueType": "pa_br_unidades_conservacao_US",
+      "layerTypeName": "pa_br_unidades_conservacao_US",
+      "formats": {
+        "csv": true,
+        "shp": false,
+        "gpkg": true,
+        "raster": false
+      }
+    },
+    "pa_br_rodovias_dnit": {
+      "valueType": "pa_br_rodovias_dnit",
+      "layerTypeName": "pa_br_rodovias_dnit",
+      "formats": {
+        "csv": true,
+        "shp": false,
+        "gpkg": true,
+        "raster": false
+      }
+    },
+    "pa_br_estradas_osm": {
+      "valueType": "pa_br_estradas_osm",
+      "layerTypeName": "pa_br_estradas_osm",
+      "formats": {
+        "csv": true,
+        "shp": true,
+        "gpkg": true,
+        "raster": false
+      }
+    },
+    "araticum_restauracao_2026": {
+      "valueType": "araticum_restauracao_2026",
+      "layerTypeName": "araticum_restauracao_2026",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": false,
+        "raster": false
+      }
+    },
+    "or_cerrado_iniciativas_2022_araticum": {
+      "valueType": "or_cerrado_iniciativas_2022_araticum",
+      "layerTypeName": "or_cerrado_iniciativas_2022_araticum",
+      "formats": {
+        "csv": true,
+        "shp": true,
+        "gpkg": true,
+        "raster": false
+      }
+    }
+  }
+}

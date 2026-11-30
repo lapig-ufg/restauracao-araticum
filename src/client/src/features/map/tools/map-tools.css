@@ -1,0 +1,399 @@
+.map-tools {
+  position: absolute;
+  top: 20px;
+  left: 10px;
+  z-index: 850;
+  width: 20px;
+  display: grid;
+  gap: 3px;
+}
+
+.map-tool-button {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border: 0;
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #7d9167;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 22%);
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.map-tool-button:hover,
+.map-tool-button:focus-visible,
+.map-tool-button.is-active {
+  background: #3f4c2f;
+  transform: translateX(2px);
+  outline: 2px solid rgb(255 255 255 / 85%);
+  outline-offset: 1px;
+}
+
+.map-tool-button:hover,
+.map-tool-button:focus-visible {
+  z-index: 1;
+}
+
+.map-tool-tooltip {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 7px);
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(180px, 52vw);
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: #41443e;
+  color: white;
+  font-size: 13px;
+  line-height: 1.25;
+  text-align: start;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.map-tool-button:hover .map-tool-tooltip,
+.map-tool-button:focus-visible .map-tool-tooltip {
+  visibility: visible;
+}
+
+
+.map-tool-button svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-measure-label {
+  padding: 4px 7px;
+  border-radius: 4px;
+  color: white;
+  background: rgb(63 76 47 / 92%);
+  box-shadow: 0 1px 5px rgb(0 0 0 / 28%);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.map-measure-label.is-live {
+  color: white;
+  background: rgb(99 113 79 / 94%);
+}
+
+.map-swipe {
+  --swipe-position: 50%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.map-swipe[hidden] {
+  display: none;
+}
+
+.map-swipe-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--swipe-position);
+  width: 4px;
+  background: #3f4c2f;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 50%),
+    0 0 7px rgb(0 0 0 / 38%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.map-swipe-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #3f4c2f;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: white;
+  background: #7d9167;
+  box-shadow: 0 2px 7px rgb(0 0 0 / 30%);
+  transform: translate(-50%, -50%);
+}
+
+.map-swipe-handle span {
+  width: 2px;
+  height: 14px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.map-swipe-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  cursor: ew-resize;
+  pointer-events: none;
+}
+
+.map-swipe-range::-webkit-slider-thumb {
+  width: 34px;
+  height: 54px;
+  appearance: none;
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+
+.map-swipe-range::-moz-range-thumb {
+  width: 34px;
+  height: 54px;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+
+.right-statistics-host {
+  height: 100%;
+}
+
+.right-statistics-host:empty {
+  display: none;
+}
+
+.right-panel.map-swipe-panel {
+  width: min(340px, 56vw);
+  padding: 0;
+  color: #3f4c2f;
+}
+
+.map-swipe-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #3f4c2f;
+  color: white;
+}
+
+.map-swipe-panel > .map-swipe-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.map-swipe-header h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.map-swipe-panel h2 {
+  margin-inline-end: auto;
+}
+
+.map-swipe-sections {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 14px 10px;
+  font-size: 13px;
+}
+
+.map-swipe-sections > .layer-card {
+  min-width: 0;
+}
+
+.map-swipe-sections h3 {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 7px 9px;
+  color: var(--sidebar-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.map-swipe-layer-list .toggle-row,
+.map-swipe-query-list .toggle-row {
+  min-width: 0;
+  min-height: 30px;
+  padding: 3px 0;
+}
+
+.map-swipe-sections .toggle-input:focus-visible + .toggle-track {
+  outline: 2px solid var(--sidebar-green-dark);
+  outline-offset: 2px;
+}
+
+.map-swipe-layer-list,
+.map-swipe-query-list,
+.map-swipe-results,
+.map-swipe-selection {
+  display: grid;
+  gap: 6px;
+  max-height: min(180px, 28vh);
+  overflow-y: auto;
+}
+
+.map-swipe-results,
+.map-swipe-selection {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-swipe-selection:empty,
+.map-swipe-results[hidden] {
+  display: none;
+}
+
+.map-swipe-results button,
+.map-swipe-selection li {
+  width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 4px;
+  padding: 5px 7px;
+  background: #edf0e7;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.map-swipe-results button,
+.map-swipe-selection button {
+  cursor: pointer;
+}
+
+.map-swipe-results button:hover,
+.map-swipe-results button:focus-visible {
+  background: #d9ded0;
+}
+
+.map-swipe-selection li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.map-swipe-selection button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 700 16px/1 system-ui, sans-serif;
+}
+
+.map-swipe-layer-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: grab;
+  overflow-wrap: anywhere;
+}
+
+.map-swipe-layer-row > label {
+  margin-inline-end: auto;
+}
+
+.map-swipe-layer-row button {
+  flex: none;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: 700 16px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.map-swipe-layer-row button:hover,
+.map-swipe-layer-row button:focus-visible {
+  background: #d9ded0;
+}
+
+
+.map-swipe-empty,
+.map-swipe-no-results {
+  margin: 4px 0 0;
+}
+
+.metadata-modal.map-swipe-help {
+  position: fixed;
+  inset: 0;
+  width: min(680px, calc(100% - 48px));
+  margin: auto;
+  padding: 0;
+  border: 0;
+}
+
+.map-swipe-help::backdrop {
+  background: rgb(21 28 16 / 58%);
+  backdrop-filter: blur(2px);
+}
+
+.map-swipe-help-close {
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.map-swipe-help-close svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 720px) {
+  .metadata-modal.map-swipe-help {
+    width: calc(100% - 24px);
+  }
+}
+
+
+.map-swipe:has(.map-swipe-range:focus-visible) .map-swipe-handle {
+  outline: 2px solid white;
+  outline-offset: 1px;
+}
+
+#app-shell:fullscreen,
+#map:fullscreen {
+  width: 100%;
+  height: 100%;
+  background: #f5f5f5;
+}
+
+@media (max-width: 720px) {
+  .map-tools {
+    top: 5px;
+    left: 6px;
+    width: 32px;
+  }
+
+  .map-tool-button {
+  position: relative;
+    width: 25px;
+    height: 25px;
+    padding: 5px;
+  }
+}

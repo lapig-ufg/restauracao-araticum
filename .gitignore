@@ -1,56 +1,46 @@
-# Compiled class file
-*.class
-.idea
-# Log file
+# Dependências
+node_modules/
+**/node_modules/
+
+# Builds
+dist/
+**/dist/
+
+# Ambiente
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Permite arquivos de exemplo
+!.env.example
+!**/.env.example
+
+# Logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# BlueJ files
-*.ctxt
+# Vite
+.vite/
+**/.vite/
 
-*.Jenkinsfile
-*.Dockerfile
+# Editores
+.vscode/
+.idea/
 
-# Mobile Tools for Java (J2ME)
-.mtj.tmp/
+# Sistema operacional
+.DS_Store
+Thumbs.db
 
-# Package Files #
-*.jar
-*.war
-*.nar
-*.ear
-*.zip
-*.tar.gz
-*.rar
+# Ambientes virtuais Python
+.venv/
+**/.venv/
 
-*.Jenkinsfile
-*.Dockerfile
-
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
-hs_err_pid*
-src/server/.env
-src/server/node_modules/
-src/client/node_modules/
-*.log
-*.sublime-project
-*.sublime-workspace
-*.pyc
-.idea
-.vscode
-*~
-*#
-*.pyc
-*.rdb
-*.sqlite
-src/client/dist/
-src/client/package-lock.json
-src/server/package-lock.json
-package-lock.json
-node_modules/*
-/src/server/uploads/*
-/src/server/download_plataform/*
-src/server/STORAGE
-src/server/plataforms_files/*
-
-# Freeze File Jenkinsfile
-freeze = update-index --assume-unchanged
-git freeze Jenkinsfile
+# Cache Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/

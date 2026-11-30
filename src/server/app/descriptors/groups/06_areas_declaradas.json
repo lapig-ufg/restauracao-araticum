@@ -1,0 +1,46 @@
+{
+  "idGroup": "areas_declaradas",
+  "labelGroup": {
+    "pt": "Áreas Declaradas",
+    "en": "Declared Areas"
+  },
+  "groupExpanded": false,
+  "layers": [
+    {
+      "idLayer": "propriedades_rurais",
+      "labelLayer": {
+        "pt": "Propriedades Rurais",
+        "en": "Rural Properties"
+      },
+      "visible": false,
+      "selectedType": "geo_car_imovel",
+      "types": [
+        "geo_car_imovel"
+      ]
+    },
+    {
+      "idLayer": "reserva_legal_br_layer",
+      "labelLayer": {
+        "pt": "Reservas Legais",
+        "en": "Legal Reserves"
+      },
+      "visible": false,
+      "selectedType": "reserva_legal_br",
+      "types": [
+        "reserva_legal_br"
+      ]
+    },
+    {
+      "idLayer": "planejamento_hidrico",
+      "labelLayer": {
+        "pt": "Planejamento Hídrico",
+        "en": "Water Resources Planning"
+      },
+      "visible": false,
+      "selectedType": "unidades_planejamento_hidrico",
+      "types": [
+        "unidades_planejamento_hidrico"
+      ]
+    }
+  ]
+}

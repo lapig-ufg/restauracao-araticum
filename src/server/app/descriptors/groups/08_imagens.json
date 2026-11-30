@@ -1,0 +1,22 @@
+{
+  "idGroup": "imagens",
+  "labelGroup": {
+    "pt": "Mosaico de Imagens",
+    "en": "Image Mosaics"
+  },
+  "groupExpanded": false,
+  "layers": [
+    {
+      "idLayer": "satelite",
+      "labelLayer": {
+        "pt": "Imagens de Satélite",
+        "en": "Satellite Imagery"
+      },
+      "visible": false,
+      "selectedType": "sentinel",
+      "types": [
+        "sentinel"
+      ]
+    }
+  ]
+}

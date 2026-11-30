@@ -1,0 +1,59 @@
+{
+  "idGroup": "areas_especiais",
+  "labelGroup": {
+    "pt": "Áreas Especiais",
+    "en": "Special Areas"
+  },
+  "groupExpanded": false,
+  "layers": [
+    {
+      "idLayer": "terras_indigenas_layer",
+      "labelLayer": {
+        "pt": "Terras Indígenas",
+        "en": "Indigenous Lands"
+      },
+      "visible": false,
+      "selectedType": "limites_terras_indigenas_2026",
+      "types": [
+        "limites_terras_indigenas_2026"
+      ]
+    },
+    {
+      "idLayer": "assentamentos_layer",
+      "labelLayer": {
+        "pt": "Assentamentos",
+        "en": "Rural Settlements"
+      },
+      "visible": false,
+      "selectedType": "assentamentos_2026",
+      "types": [
+        "assentamentos_2026"
+      ]
+    },
+    {
+      "idLayer": "quilombolas_layer",
+      "labelLayer": {
+        "pt": "Áreas Quilombolas",
+        "en": "Quilombola Areas"
+      },
+      "visible": false,
+      "selectedType": "areas_quilombolas_2026",
+      "types": [
+        "areas_quilombolas_2026"
+      ]
+    },
+    {
+      "idLayer": "ucs_layer",
+      "labelLayer": {
+        "pt": "Unidades de Conservação",
+        "en": "Protected Areas"
+      },
+      "visible": false,
+      "selectedType": "pa_br_unidades_conservacao_PI",
+      "types": [
+        "pa_br_unidades_conservacao_PI",
+        "pa_br_unidades_conservacao_US"
+      ]
+    }
+  ]
+}
