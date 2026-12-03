@@ -61,8 +61,8 @@
       }
     },
     "pa_br_unidades_conservacao_PI_2026": {
-      "valueType": "pa_br_unidades_conservacao_PI",
-      "layerTypeName": "pa_br_unidades_conservacao_PI",
+      "valueType": "pa_br_unidades_conservacao_PI_2026",
+      "layerTypeName": "pa_br_unidades_conservacao_PI_2026",
       "formats": {
         "csv": true,
         "shp": false,
@@ -71,8 +71,8 @@
       }
     },
     "pa_br_unidades_conservacao_US_2026": {
-      "valueType": "pa_br_unidades_conservacao_US",
-      "layerTypeName": "pa_br_unidades_conservacao_US",
+      "valueType": "pa_br_unidades_conservacao_US_2026",
+      "layerTypeName": "pa_br_unidades_conservacao_US_2026",
       "formats": {
         "csv": true,
         "shp": false,
