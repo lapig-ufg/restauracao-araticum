@@ -13,9 +13,9 @@
         "en": "Rural Properties"
       },
       "visible": false,
-      "selectedType": "geo_car_imovel",
+      "selectedType": "geo_car_imovel_2026",
       "types": [
-        "geo_car_imovel"
+        "geo_car_imovel_2026"
       ]
     },
     {
