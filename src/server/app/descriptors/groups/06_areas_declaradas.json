@@ -19,15 +19,15 @@
       ]
     },
     {
-      "idLayer": "reserva_legal_br_layer",
+      "idLayer": "reserva_legal_br_layer_2026",
       "labelLayer": {
         "pt": "Reservas Legais",
         "en": "Legal Reserves"
       },
       "visible": false,
-      "selectedType": "reserva_legal_br",
+      "selectedType": "reserva_legal_br_2026",
       "types": [
-        "reserva_legal_br"
+        "reserva_legal_br_2026"
       ]
     },
     {
