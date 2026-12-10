@@ -397,3 +397,142 @@
     padding: 5px;
   }
 }
+
+.climate-styles-panel[hidden],
+.climate-styles-panel [hidden] {
+  display: none;
+}
+
+.climate-styles-content {
+  padding: 12px;
+}
+
+.climate-species-list {
+  display: grid;
+  gap: 10px;
+}
+
+.climate-species-title {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 8px 46px 8px 10px;
+  color: var(--sidebar-text);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.climate-style-row {
+  min-width: 0;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 6px;
+  color: var(--sidebar-text);
+  font-size: 13px;
+}
+
+.climate-style-row + .climate-style-row {
+  margin-top: 8px;
+}
+
+.climate-color-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.climate-species-card .climate-actions {
+  margin-top: 0;
+}
+
+.climate-actions button {
+  width: 100%;
+}
+
+.climate-species-card [data-status] {
+  margin: 0;
+  font-size: 13px;
+}
+
+.climate-sidebar-handle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 900;
+  width: 26px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--sidebar-green-dark);
+  border-radius: 8px 0 0 8px;
+  background: var(--sidebar-green-dark);
+  color: white;
+  cursor: pointer;
+}
+
+.climate-sidebar-handle[hidden] {
+  display: none;
+}
+
+.climate-sidebar-handle:hover {
+  background: var(--sidebar-green);
+}
+
+.climate-sidebar-handle:focus-visible {
+  outline: 2px solid var(--sidebar-yellow);
+  outline-offset: -3px;
+}
+
+.climate-sidebar-handle svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.climate-sidebar-handle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.climate-species-heading {
+  margin: 0;
+}
+
+.climate-species-heading .climate-species-title {
+  position: relative;
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  padding-inline-start: 26px;
+}
+
+.climate-species-title::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 11px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.climate-species-title[aria-expanded='true']::before {
+  transform: translateY(-65%) rotate(45deg);
+}
+
+.climate-color-swatch {
+  width: 38px;
+  height: 26px;
+  border: 1px solid var(--sidebar-green);
+  border-radius: 5px;
+  cursor: pointer;
+}

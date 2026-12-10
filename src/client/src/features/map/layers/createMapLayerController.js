@@ -1,6 +1,21 @@
+import GeoJSON from 'ol/format/GeoJSON.js';
+import VectorLayer from 'ol/layer/Vector.js';
+import VectorSource from 'ol/source/Vector.js';
+import { Fill, Style } from 'ol/style.js';
+import { climateOverride } from './climate-style.js';
 import {
   createOwsTileLayer,
 } from './createOwsTileLayer.js';
+
+
+function applyClimateStyles(layer, styles) {
+  const byClass = Object.fromEntries(Object.entries(styles).map(([id, style]) => {
+    const alpha = Math.round(style.opacity * 255).toString(16).padStart(2, '0');
+    return [id, new Style({ fill: new Fill({ color: style.color + alpha }) })];
+  }));
+  layer.set('climateStyles', styles);
+  layer.setStyle((feature) => byClass[feature.get('classe')]);
+}
 
 
 function selectedType(layer) {
@@ -47,11 +62,13 @@ export function createMapLayerController({
     zIndex,
     minZoom,
     maxZoom,
+    climate,
   }) {
     const current =
       managedLayers.get(key);
 
     const sourceChanged =
+      current?.get('climateData') !== climate?.data ||
       current?.get('valueType') !==
         type.valueType ||
       current?.get('filter') !==
@@ -72,6 +89,9 @@ export function createMapLayerController({
       current &&
       !sourceChanged
     ) {
+      if (climate && current.get('climateStyles') !== climate.styles) {
+        applyClimateStyles(current, climate.styles);
+      }
       current.setOpacity(opacity);
       current.setVisible(true);
       current.setZIndex(zIndex);
@@ -91,8 +111,26 @@ export function createMapLayerController({
       map.removeLayer(current);
     }
 
-    const next =
-      createOwsTileLayer({
+    const next = climate
+      ? new VectorLayer({
+        source: new VectorSource({
+          features: new GeoJSON().readFeatures(climate.data, {
+            featureProjection: map.getView().getProjection(),
+          }),
+        }),
+        opacity,
+        zIndex,
+        minZoom,
+        maxZoom,
+        properties: {
+          key, label, valueType: type.valueType, filter,
+          type: 'ows-layer',
+          sourceService: type.origin?.sourceService,
+          typeOfTMS: type.origin?.typeOfTMS,
+          climateData: climate.data,
+        },
+      })
+      : createOwsTileLayer({
         key,
         label,
         layerType: type,
@@ -104,6 +142,8 @@ export function createMapLayerController({
         minZoom,
         maxZoom,
       });
+
+    if (climate) applyClimateStyles(next, climate.styles);
 
     managedLayers.set(
       key,
@@ -214,6 +254,7 @@ export function createMapLayerController({
 
             upsertLayer({
               key,
+              climate: climateOverride(state, layer, type.valueType),
 
               label:
                 layer.labelLayer,

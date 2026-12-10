@@ -76,10 +76,13 @@ export function createMapPopup(map) {
   const content = element.querySelector('.map-popup-content');
   const closeButton = element.querySelector('.map-popup-header button');
 
+  const closeListeners = new Set();
+
   function close() {
     overlay.setPosition(undefined);
     element.hidden = true;
     content.innerHTML = '';
+    closeListeners.forEach((listener) => listener());
   }
 
   function showLoading(coordinate) {
@@ -162,12 +165,17 @@ export function createMapPopup(map) {
 
   return {
     close,
+    onClose(listener) {
+      closeListeners.add(listener);
+      return () => closeListeners.delete(listener);
+    },
     showLoading,
     showEmpty,
     showError,
     showResults,
 
     destroy() {
+      closeListeners.clear();
       map.removeOverlay(
         overlay
       );

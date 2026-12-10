@@ -1,5 +1,6 @@
 import { t } from '../../shared/localization.js';
 import './legend.css';
+import { climateClasses, climateClassLabel, climateOverride } from '../map/layers/climate-style.js';
 
 function getSelectedType(layer) {
   return (
@@ -76,7 +77,20 @@ export function createLegendPanel({ root, store }) {
         title.textContent = layer.labelLayer;
         item.append(title);
 
-        if (!serviceUrl) {
+        const override = climateOverride(state, layer, type.valueType);
+        if (override) {
+          const classes = document.createElement('ul');
+          classes.className = 'legend-climate-classes';
+          for (const id of climateClasses) {
+            const entry = document.createElement('li');
+            const swatch = document.createElement('span');
+            swatch.style.backgroundColor = override.styles[id].color;
+            swatch.style.opacity = override.styles[id].opacity;
+            entry.append(swatch, climateClassLabel(id));
+            classes.append(entry);
+          }
+          item.append(classes);
+        } else if (!serviceUrl) {
           const error = document.createElement('p');
           error.className = 'legend-message';
           error.textContent = t('legend.unconfigured');

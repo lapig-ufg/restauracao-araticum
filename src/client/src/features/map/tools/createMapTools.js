@@ -10,6 +10,7 @@ import {
   formatLength,
 } from './measurement.js';
 import { createLayerSwipe } from './swipe.js';
+import { createClimateStylesPanel } from '../../right-side-bar/climate-styles-panel.js';
 import './map-tools.css';
 
 const INITIAL_CENTER = fromLonLat([-49.2643, -16.6869]);
@@ -78,6 +79,7 @@ export function createMapTools({ map, target, rightRoot, store }) {
   const drawing = createDrawingLayer(map);
   const labels = createMeasurementLabels(map);
   const swipe = createLayerSwipe({ map, rightRoot, store });
+  const climate = createClimateStylesPanel({ root: rightRoot, mapTarget: target, store });
   const toolbar = document.createElement('nav');
   let activeDraw = null;
   let activeTool = null;
@@ -263,6 +265,7 @@ export function createMapTools({ map, target, rightRoot, store }) {
     destroy() {
       stopDrawing();
       swipe.destroy();
+      climate.destroy();
       unsubscribeSwipeButton();
       labels.destroy();
       drawing.destroy();

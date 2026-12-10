@@ -607,7 +607,7 @@ export function createLayerSwipe({
       if (active) {
         store.setState({ swipePanelOpen: false });
       } else {
-        store.setState({ swipePanelOpen: true, rightPanelOpen: false, activeLeftPanel: null });
+        store.setState({ swipePanelOpen: true, rightPanelOpen: false, climatePanelOpen: false, activeLeftPanel: null });
       }
     },
     refresh,

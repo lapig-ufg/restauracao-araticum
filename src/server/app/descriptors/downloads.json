@@ -130,7 +130,7 @@
         "geojson": true
       }
     },
-    "annona_crassiflora": {
+    "annona_crassiflora_continuous": {
       "climateSpecies": "annona crassiflora",
       "formats": {
         "csv": false,
@@ -140,7 +140,7 @@
         "geojson": true
       }
     },
-    "attalea_speciosa": {
+    "attalea_speciosa_continuous": {
       "climateSpecies": "attalea speciosa",
       "formats": {
         "csv": false,
@@ -150,7 +150,7 @@
         "geojson": true
       }
     },
-    "byrsonima_crassifolia": {
+    "byrsonima_crassifolia_continuous": {
       "climateSpecies": "byrsonima crassifolia",
       "formats": {
         "csv": false,
@@ -160,7 +160,7 @@
         "geojson": true
       }
     },
-    "caryocar_brasiliense": {
+    "caryocar_brasiliense_continuous": {
       "climateSpecies": "caryocar brasiliense",
       "formats": {
         "csv": false,
@@ -170,7 +170,7 @@
         "geojson": true
       }
     },
-    "dipteryx_alata": {
+    "dipteryx_alata_continuous": {
       "climateSpecies": "dipteryx alata",
       "formats": {
         "csv": false,
@@ -180,7 +180,7 @@
         "geojson": true
       }
     },
-    "eugenia_dysenterica": {
+    "eugenia_dysenterica_continuous": {
       "climateSpecies": "eugenia dysenterica",
       "formats": {
         "csv": false,
@@ -190,7 +190,7 @@
         "geojson": true
       }
     },
-    "hancornia_speciosa": {
+    "hancornia_speciosa_continuous": {
       "climateSpecies": "hancornia speciosa",
       "formats": {
         "csv": false,
@@ -200,7 +200,7 @@
         "geojson": true
       }
     },
-    "syagrus_oleracea": {
+    "syagrus_oleracea_continuous": {
       "climateSpecies": "syagrus oleracea",
       "formats": {
         "csv": false,
@@ -210,7 +210,7 @@
         "geojson": true
       }
     },
-    "syngonanthus_nitens": {
+    "syngonanthus_nitens_continuous": {
       "climateSpecies": "syngonanthus nitens",
       "formats": {
         "csv": false,

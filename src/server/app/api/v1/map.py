@@ -196,9 +196,9 @@ async def upstream_error_message(
     )
 
 
-async def download_climate_geojson(
-    database: DatabaseClient, value_type: str, species: str
-) -> Response:
+async def climate_geojson(
+    database: DatabaseClient, species: str, filename: str | None = None
+) -> str:
     if not database.is_connected("general"):
         raise HTTPException(503, "O banco de adaptação climática está indisponível.")
 
@@ -218,15 +218,39 @@ async def download_climate_geojson(
         )::text
         FROM public.adaptacao_climatica_2026
         WHERE lower(especie) = $1 AND tipo = 'continuous'
+          AND ($2::text IS NULL OR arquivo = $2)
         HAVING count(*) > 0
         """,
         species,
+        filename,
     )
     if result is None:
         raise HTTPException(404, "Não há dados contínuos para a espécie selecionada.")
 
+    return result
+
+
+@router.get("/climate/{value_type}")
+async def get_climate_geometry(
+    value_type: str,
+    service: Annotated[MapService, Depends(get_map_service)],
+    database: Annotated[DatabaseClient, Depends(get_database_client)],
+) -> Response:
+    species = service.climate_download_species(value_type)
+    if species is None:
+        raise HTTPException(404, "Camada de adaptação climática desconhecida.")
+    filename = f"{species.capitalize()}-1981-2010-continuous.tif"
     return Response(
-        content=result,
+        await climate_geojson(database, species, filename),
+        media_type="application/geo+json",
+    )
+
+
+async def download_climate_geojson(
+    database: DatabaseClient, value_type: str, species: str
+) -> Response:
+    return Response(
+        content=await climate_geojson(database, species),
         media_type="application/geo+json",
         headers={"Content-Disposition": f'attachment; filename="{value_type}.geojson"'},
     )

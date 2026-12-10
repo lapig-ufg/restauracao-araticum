@@ -243,6 +243,7 @@ async function initializeApplication(language = currentLanguage) {
       store.setState({
         rightPanelOpen: true,
         swipePanelOpen: false,
+        climatePanelOpen: false,
       });
     },
   });

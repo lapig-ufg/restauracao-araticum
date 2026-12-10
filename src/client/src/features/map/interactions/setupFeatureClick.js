@@ -4,6 +4,7 @@ import Feature from 'ol/Feature.js';
 import VectorLayer from 'ol/layer/Vector.js';
 import VectorSource from 'ol/source/Vector.js';
 import { Fill, Stroke, Style } from 'ol/style.js';
+import { climateOverride, isClimateLayerType } from '../layers/climate-style.js';
 
 const SEARCH_RADII_PIXELS = [10, 20, 40, 80, 160];
 const MIN_SEARCH_DISTANCE = 25;
@@ -17,6 +18,24 @@ function selectedType(layer) {
   );
 }
 
+function queryVisibility(state, { layer, layerType }) {
+  if (!isClimateLayerType(layerType.valueType)) return { enabled: true, hiddenClasses: [] };
+
+  const opacity = state.opacityByLayer.get(layer.idLayer) ?? layerType.opacity ?? 1;
+  const override = climateOverride(state, layer, layerType.valueType);
+  const hiddenClasses = Object.entries(override?.styles || {})
+    .filter(([, style]) => style.opacity === 0)
+    .map(([id]) => id);
+
+  return { enabled: opacity > 0 && hiddenClasses.length < 3, hiddenClasses };
+}
+
+function featureIsQueryable(feature, hiddenClasses) {
+  if (!hiddenClasses.length) return true;
+  const classId = String(feature.get('classe'));
+  return ['1', '2', '3'].includes(classId) && !hiddenClasses.includes(classId);
+}
+
 function queryableLayers(state, visibleLayerIds) {
   const layers = [];
 
@@ -27,7 +46,9 @@ function queryableLayers(state, visibleLayerIds) {
       const layerType = selectedType(layer);
       if (!layerType?.wfsMapCard?.show) return;
 
-      layers.push({ layer, layerType });
+      const descriptorLayer = { layer, layerType };
+      const visibility = queryVisibility(state, descriptorLayer);
+      if (visibility.enabled) layers.push({ ...descriptorLayer, ...visibility });
     });
   });
 
@@ -185,7 +206,9 @@ async function findExactResults({ map, event, serviceUrl, layers, state, signal 
       const payload = await readJson(await fetch(url, { signal }));
       const features = readGeoJsonFeatures(payload, projection);
 
-      return features.map((feature) => {
+      return features.filter((feature) =>
+        featureIsQueryable(feature, descriptorLayer.hiddenClasses)
+      ).map((feature) => {
         const properties = { ...feature.getProperties() };
         delete properties.geometry;
 
@@ -206,6 +229,7 @@ async function findExactResults({ map, event, serviceUrl, layers, state, signal 
 
 function candidatesFromPayload({ payload, descriptorLayer, coordinate, projection }) {
   return readGeoJsonFeatures(payload, projection)
+    .filter((feature) => featureIsQueryable(feature, descriptorLayer.hiddenClasses))
     .map((feature) => {
       const geometry = feature.getGeometry();
       if (!geometry) return null;
@@ -300,19 +324,32 @@ export function setupFeatureClick({ map, store, popup, swipe }) {
     return swipe ? swipe.queryableLayerIdsAt(pixel, state) : state.visibleLayerIds;
   }
 
-  function clearQuery() {
+  const unsubscribePopup = popup.onClose(() => {
     currentQuery?.controller.abort();
     currentQuery = null;
     selection.clear();
+  });
+
+  function clearQuery() {
     popup.close();
   }
 
   function checkVisibility() {
     if (!currentQuery) return;
 
-    const { pixel, layerIds } = currentQuery;
-    const visibleIds = queryableLayerIdsAt(pixel, store.getState());
-    if (layerIds.some((id) => !visibleIds.has(id))) clearQuery();
+    const { pixel, layers, results } = currentQuery;
+    const state = store.getState();
+    const visibleIds = queryableLayerIdsAt(pixel, state);
+    const relevantLayers = results || layers;
+    const becameHidden = relevantLayers.some((entry) => {
+      if (!visibleIds.has(entry.layer.idLayer)) return true;
+      const { enabled, hiddenClasses } = queryVisibility(state, entry);
+      if (!enabled) return true;
+      return results
+        ? !featureIsQueryable(entry.feature, hiddenClasses)
+        : hiddenClasses.join(',') !== entry.hiddenClasses.join(',');
+    });
+    if (becameHidden) clearQuery();
   }
 
   async function onSingleClick(event) {
@@ -329,7 +366,7 @@ export function setupFeatureClick({ map, store, popup, swipe }) {
     const query = {
       controller: new AbortController(),
       pixel: event.pixel,
-      layerIds: layers.map(({ layer }) => layer.idLayer),
+      layers,
     };
     currentQuery = query;
 
@@ -348,7 +385,7 @@ export function setupFeatureClick({ map, store, popup, swipe }) {
 
       if (exactResults.length) {
         const selected = exactResults[0];
-        query.layerIds = exactResults.map(({ layer }) => layer.idLayer);
+        query.results = exactResults;
         selection.show(selected.feature);
         popup.showResults(selected.popupCoordinate, exactResults.map(popupResult));
         return;
@@ -363,7 +400,7 @@ export function setupFeatureClick({ map, store, popup, swipe }) {
         return;
       }
 
-      query.layerIds = [nearest.layer.idLayer];
+      query.results = [nearest];
       selection.show(nearest.feature);
       popup.showResults(nearest.popupCoordinate, [popupResult(nearest)]);
     } catch (error) {
@@ -383,6 +420,7 @@ export function setupFeatureClick({ map, store, popup, swipe }) {
     currentQuery?.controller.abort();
     currentQuery = null;
     unsubscribeStore();
+    unsubscribePopup();
     unsubscribeSwipe?.();
     map.un('singleclick', onSingleClick);
     selection.destroy();

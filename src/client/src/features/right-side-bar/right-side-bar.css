@@ -662,3 +662,81 @@
     );
   }
 }
+
+.climate-color-picker {
+  width: min(368px, calc(100vw - 16px));
+  max-height: calc(100dvh - 16px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--sidebar-green);
+  border-radius: 8px;
+  background: #d4dbc9;
+  color: var(--sidebar-text);
+  box-shadow: 0 8px 24px rgb(38 48 31 / 26%);
+}
+
+.climate-color-picker::backdrop {
+  background: transparent;
+}
+
+.climate-color-picker-header {
+  padding: 10px 12px;
+  background: var(--sidebar-green);
+  color: white;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.climate-color-picker-header h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.climate-color-picker-body {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  background: rgb(255 255 255 / 88%);
+}
+
+.climate-color-palette {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.climate-color-palette button {
+  min-height: 26px;
+  border: 1px solid rgb(63 76 47 / 35%);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.climate-color-palette button[aria-pressed='true'] {
+  outline: 2px solid var(--sidebar-green-dark);
+  outline-offset: 1px;
+}
+
+.climate-color-value {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.climate-color-preview {
+  flex: 0 0 32px;
+  height: 28px;
+  border: 1px solid var(--sidebar-green);
+  border-radius: 4px;
+}
+
+.climate-color-picker-actions {
+  justify-content: end;
+  margin-top: 0;
+}
+
+.climate-color-picker-actions button[value='apply'] {
+  background: var(--sidebar-green-dark);
+  color: white;
+}

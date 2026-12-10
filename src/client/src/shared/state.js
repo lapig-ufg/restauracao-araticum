@@ -5,6 +5,8 @@ export function createApplicationState(initialState = {}) {
     activeLeftPanel: 'layers',
     rightPanelOpen: false,
     swipePanelOpen: false,
+    climatePanelOpen: false,
+    climateStyles: new Map(),
     expandedGroupIds: new Set(),
     visibleLayerIds: new Set(),
     visibleLimitIds: new Set(),
@@ -26,12 +28,6 @@ export function createApplicationState(initialState = {}) {
     listeners.forEach((listener) => listener(state));
   }
 
-  function updateSet(key, value, enabled) {
-    const next = new Set(state[key]);
-    enabled ? next.add(value) : next.delete(value);
-    setState({ [key]: next });
-  }
-
   function updateMap(key, itemKey, value) {
     const next = new Map(state[key]);
     next.set(itemKey, value);
@@ -49,11 +45,22 @@ export function createApplicationState(initialState = {}) {
     subscribe,
 
     setLayerVisibility(id, visible) {
-      updateSet(
-        'visibleLayerIds',
-        id,
-        visible
+      const visibleLayerIds = new Set(state.visibleLayerIds);
+      if (visible) {
+        visibleLayerIds.add(id);
+        setState({ visibleLayerIds });
+        return;
+      }
+
+      visibleLayerIds.delete(id);
+      const climateStyles = new Map(state.climateStyles);
+      climateStyles.delete(id);
+      const climateGroup = state.descriptor.groups.find((group) =>
+        group.idGroup === 'climate_adaptation'
       );
+      const climatePanelOpen = state.climatePanelOpen &&
+        climateGroup?.layers.some((layer) => visibleLayerIds.has(layer.idLayer));
+      setState({ visibleLayerIds, climateStyles, climatePanelOpen: Boolean(climatePanelOpen) });
     },
 
     setLayerType(id, selectedType) {

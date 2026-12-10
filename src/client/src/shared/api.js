@@ -664,3 +664,16 @@ export async function downloadLayer({
       'application/octet-stream',
   };
 }
+export async function fetchClimateGeometry(valueType, signal) {
+  const apiUrl = import.meta.env.VITE_API_URL || DEFAULT_API_URL;
+  const response = await fetch(
+    `${normalizeUrl(apiUrl)}/map/climate/${encodeURIComponent(valueType)}`,
+    { signal }
+  );
+
+  if (!response.ok) {
+    throw new Error(await errorMessageFromResponse(response));
+  }
+
+  return response.json();
+}

@@ -1,4 +1,68 @@
 {
+  "climate_styles.choose_color": {
+    "pt": "Escolha uma cor",
+    "en": "Choose a color"
+  },
+  "climate_styles.hex": {
+    "pt": "Código hexadecimal",
+    "en": "Hex code"
+  },
+  "climate_styles.cancel": {
+    "pt": "Cancelar",
+    "en": "Cancel"
+  },
+  "climate_styles.apply": {
+    "pt": "Selecionar",
+    "en": "Select"
+  },
+  "climate_styles.open": {
+    "pt": "Abrir controles de cor",
+    "en": "Open color controls"
+  },
+  "climate_styles.title": {
+    "pt": "Cores da adaptação climática",
+    "en": "Climate adaptation colors"
+  },
+  "climate_styles.close": {
+    "pt": "Fechar controles de cor",
+    "en": "Close color controls"
+  },
+  "climate_styles.empty": {
+    "pt": "Ative uma camada de Adaptação climática para ajustar suas cores.",
+    "en": "Turn on a climate adaptation layer to adjust its colors."
+  },
+  "climate_styles.loading": {
+    "pt": "Carregando polígonos…",
+    "en": "Loading polygons…"
+  },
+  "climate_styles.error": {
+    "pt": "Não foi possível carregar os polígonos. Tente novamente.",
+    "en": "Could not load the polygons. Try again."
+  },
+  "climate_styles.reset": {
+    "pt": "Restaurar padrão",
+    "en": "Restore defaults"
+  },
+  "climate_styles.color": {
+    "pt": "Cor",
+    "en": "Color"
+  },
+  "climate_styles.opacity": {
+    "pt": "Opacidade",
+    "en": "Opacity"
+  },
+  "climate_styles.class_1": {
+    "pt": "0 a menos de 33",
+    "en": "0 to under 33"
+  },
+  "climate_styles.class_2": {
+    "pt": "33 a menos de 66",
+    "en": "33 to under 66"
+  },
+  "climate_styles.class_3": {
+    "pt": "66 a 100",
+    "en": "66 to 100"
+  },
   "analysis.approximate_area": {
     "pt": "Área aproximada",
     "en": "Approximate area"
