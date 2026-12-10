@@ -16,9 +16,11 @@ from starlette.responses import (
 )
 
 from app.api.dependencies import (
+    get_database_client,
     get_map_service,
     get_ows_client,
 )
+from app.database import DatabaseClient
 from app.integrations.ows.client import (
     OWSClient,
 )
@@ -40,6 +42,7 @@ ALLOWED_DOWNLOAD_FORMATS = {
     "gpkg",
     "csv",
     "raster",
+    "geojson",
 }
 
 
@@ -193,6 +196,42 @@ async def upstream_error_message(
     )
 
 
+async def download_climate_geojson(
+    database: DatabaseClient, value_type: str, species: str
+) -> Response:
+    if not database.is_connected("general"):
+        raise HTTPException(503, "O banco de adaptação climática está indisponível.")
+
+    result = await database.fetchval(
+        "general",
+        """
+        SELECT json_build_object(
+            'type', 'FeatureCollection',
+            'features', json_agg(json_build_object(
+                'type', 'Feature',
+                'geometry', ST_AsGeoJSON(ST_Transform(geometry, 4326))::json,
+                'properties', json_build_object(
+                    'gid', gid, 'arquivo', arquivo, 'especie', especie,
+                    'periodo', periodo, 'cenario', cenario, 'tipo', tipo, 'classe', classe
+                )
+            ) ORDER BY gid)
+        )::text
+        FROM public.adaptacao_climatica_2026
+        WHERE lower(especie) = $1 AND tipo = 'continuous'
+        HAVING count(*) > 0
+        """,
+        species,
+    )
+    if result is None:
+        raise HTTPException(404, "Não há dados contínuos para a espécie selecionada.")
+
+    return Response(
+        content=result,
+        media_type="application/geo+json",
+        headers={"Content-Disposition": f'attachment; filename="{value_type}.geojson"'},
+    )
+
+
 @router.post(
     "/download",
     response_model=None,
@@ -203,7 +242,9 @@ async def download_map_layer(
         OWSClient,
         Depends(get_ows_client),
     ],
-) -> JSONResponse | StreamingResponse:
+    service: Annotated[MapService, Depends(get_map_service)],
+    database: Annotated[DatabaseClient, Depends(get_database_client)],
+) -> Response:
     try:
         raw_payload = await request.json()
     except (
@@ -218,6 +259,12 @@ async def download_map_layer(
     payload = validate_download_payload(raw_payload)
 
     layer = payload["layer"]
+    if payload["typeDownload"] == "geojson":
+        value_type = layer["valueType"]
+        species = service.climate_download_species(value_type)
+        if species is None:
+            raise HTTPException(422, "GeoJSON indisponível para a camada selecionada.")
+        return await download_climate_geojson(database, value_type, species)
 
     print(
         "Download encaminhado ao OWS:",

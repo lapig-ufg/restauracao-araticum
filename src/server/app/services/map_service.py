@@ -159,6 +159,10 @@ class MapService:
 
         return payload
 
+    def climate_download_species(self, value_type: str) -> str | None:
+        config = self._load_json(self.descriptors_path / "downloads.json")
+        return config["layers"].get(value_type, {}).get("climateSpecies")
+
     def _apply_download_config(
         self,
         index: dict[
@@ -223,6 +227,7 @@ class MapService:
                     "shp",
                     "gpkg",
                     "raster",
+                    "geojson",
                 ):
                     if format_name in formats:
                         download[format_name] = bool(formats[format_name])

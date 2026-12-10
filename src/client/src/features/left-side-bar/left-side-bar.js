@@ -397,6 +397,7 @@ function renderLayer(layer, state, actions, animateDetails = false) {
         'gpkg',
         'csv',
         'raster',
+        'geojson',
       ];
 
       supportedFormats.forEach(

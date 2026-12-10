@@ -77,6 +77,7 @@ function fallbackFilename({
     shp: 'zip',
     gpkg: 'gpkg',
     raster: 'tif',
+    geojson: 'geojson',
   };
 
   const extension =

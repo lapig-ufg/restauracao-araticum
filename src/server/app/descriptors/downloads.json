@@ -119,6 +119,106 @@
         "gpkg": true,
         "raster": false
       }
+    },
+    "anacardium_humile_continuous": {
+      "climateSpecies": "anacardium humile",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": false,
+        "raster": false,
+        "geojson": true
+      }
+    },
+    "annona_crassiflora": {
+      "climateSpecies": "annona crassiflora",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": false,
+        "raster": false,
+        "geojson": true
+      }
+    },
+    "attalea_speciosa": {
+      "climateSpecies": "attalea speciosa",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": false,
+        "raster": false,
+        "geojson": true
+      }
+    },
+    "byrsonima_crassifolia": {
+      "climateSpecies": "byrsonima crassifolia",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": false,
+        "raster": false,
+        "geojson": true
+      }
+    },
+    "caryocar_brasiliense": {
+      "climateSpecies": "caryocar brasiliense",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": false,
+        "raster": false,
+        "geojson": true
+      }
+    },
+    "dipteryx_alata": {
+      "climateSpecies": "dipteryx alata",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": false,
+        "raster": false,
+        "geojson": true
+      }
+    },
+    "eugenia_dysenterica": {
+      "climateSpecies": "eugenia dysenterica",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": false,
+        "raster": false,
+        "geojson": true
+      }
+    },
+    "hancornia_speciosa": {
+      "climateSpecies": "hancornia speciosa",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": false,
+        "raster": false,
+        "geojson": true
+      }
+    },
+    "syagrus_oleracea": {
+      "climateSpecies": "syagrus oleracea",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": false,
+        "raster": false,
+        "geojson": true
+      }
+    },
+    "syngonanthus_nitens": {
+      "climateSpecies": "syngonanthus nitens",
+      "formats": {
+        "csv": false,
+        "shp": false,
+        "gpkg": false,
+        "raster": false,
+        "geojson": true
+      }
     }
   }
 }
