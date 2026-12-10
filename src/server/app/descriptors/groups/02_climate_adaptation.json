@@ -7,15 +7,15 @@
   "groupExpanded": false,
   "layers": [
     {
-      "idLayer": "anacardium_humile",
+      "idLayer": "anacardium_humile_continuous",
       "labelLayer": {
         "pt": "Cajuzinho-do-cerrado (Anacardium humile)",
         "en": "Cajuzinho-do-cerrado (Anacardium humile)"
       },
       "visible": false,
-      "selectedType": "anacardium_humile",
+      "selectedType": "anacardium_humile_continuous",
       "types": [
-        "anacardium_humile"
+        "anacardium_humile_continuous"
       ]
     },
     {
