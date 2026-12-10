@@ -19,111 +19,111 @@
       ]
     },
     {
-      "idLayer": "annona_crassiflora",
+      "idLayer": "annona_crassiflora_continuous",
       "labelLayer": {
         "pt": "Araticum (Annona crassiflora)",
         "en": "Araticum (Annona crassiflora)"
       },
       "visible": false,
-      "selectedType": "annona_crassiflora",
+      "selectedType": "annona_crassiflora_continuous",
       "types": [
-        "annona_crassiflora"
+        "annona_crassiflora_continuous"
       ]
     },
     {
-      "idLayer": "attalea_speciosa",
+      "idLayer": "attalea_speciosa_continuous",
       "labelLayer": {
         "pt": "Babaçu (Attalea speciosa)",
         "en": "Babaçu (Attalea speciosa)"
       },
       "visible": false,
-      "selectedType": "attalea_speciosa",
+      "selectedType": "attalea_speciosa_continuous",
       "types": [
-        "attalea_speciosa"
+        "attalea_speciosa_continuous"
       ]
     },
     {
-      "idLayer": "byrsonima_crassifolia",
+      "idLayer": "byrsonima_crassifolia_continuous",
       "labelLayer": {
         "pt": "Murici (Byrsonima crassifolia)",
         "en": "Murici (Byrsonima crassifolia)"
       },
       "visible": false,
-      "selectedType": "byrsonima_crassifolia",
+      "selectedType": "byrsonima_crassifolia_continuous",
       "types": [
-        "byrsonima_crassifolia"
+        "byrsonima_crassifolia_continuous"
       ]
     },
     {
-      "idLayer": "caryocar_brasiliense",
+      "idLayer": "caryocar_brasiliense_continuous",
       "labelLayer": {
         "pt": "Pequi (Caryocar brasiliense)",
         "en": "Pequi (Caryocar brasiliense)"
       },
       "visible": false,
-      "selectedType": "caryocar_brasiliense",
+      "selectedType": "caryocar_brasiliense_continuous",
       "types": [
-        "caryocar_brasiliense"
+        "caryocar_brasiliense_continuous"
       ]
     },
     {
-      "idLayer": "dipteryx_alata",
+      "idLayer": "dipteryx_alata_continuous",
       "labelLayer": {
         "pt": "Baru (Dipteryx alata)",
         "en": "Baru (Dipteryx alata)"
       },
       "visible": false,
-      "selectedType": "dipteryx_alata",
+      "selectedType": "dipteryx_alata_continuous",
       "types": [
-        "dipteryx_alata"
+        "dipteryx_alata_continuous"
       ]
     },
     {
-      "idLayer": "eugenia_dysenterica",
+      "idLayer": "eugenia_dysenterica_continuous",
       "labelLayer": {
         "pt": "Cagaita (Eugenia dysenterica)",
         "en": "Cagaita (Eugenia dysenterica)"
       },
       "visible": false,
-      "selectedType": "eugenia_dysenterica",
+      "selectedType": "eugenia_dysenterica_continuous",
       "types": [
-        "eugenia_dysenterica"
+        "eugenia_dysenterica_continuous"
       ]
     },
     {
-      "idLayer": "hancornia_speciosa",
+      "idLayer": "hancornia_speciosa_continuous",
       "labelLayer": {
         "pt": "Mangaba (Hancornia speciosa)",
         "en": "Mangaba (Hancornia speciosa)"
       },
       "visible": false,
-      "selectedType": "hancornia_speciosa",
+      "selectedType": "hancornia_speciosa_continuous",
       "types": [
-        "hancornia_speciosa"
+        "hancornia_speciosa_continuous"
       ]
     },
     {
-      "idLayer": "syagrus_oleracea",
+      "idLayer": "syagrus_oleracea_continuous",
       "labelLayer": {
         "pt": "Guariroba (Syagrus oleracea)",
         "en": "Guariroba (Syagrus oleracea)"
       },
       "visible": false,
-      "selectedType": "syagrus_oleracea",
+      "selectedType": "syagrus_oleracea_continuous",
       "types": [
-        "syagrus_oleracea"
+        "syagrus_oleracea_continuous"
       ]
     },
     {
-      "idLayer": "syngonanthus_nitens",
+      "idLayer": "syngonanthus_nitens_continuous",
       "labelLayer": {
         "pt": "Capim-dourado (Syngonanthus nitens)",
         "en": "Capim-dourado (Syngonanthus nitens)"
       },
       "visible": false,
-      "selectedType": "syngonanthus_nitens",
+      "selectedType": "syngonanthus_nitens_continuous",
       "types": [
-        "syngonanthus_nitens"
+        "syngonanthus_nitens_continuous"
       ]
     }
   ]
