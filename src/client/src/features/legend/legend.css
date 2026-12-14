@@ -104,3 +104,17 @@
   height: 11px;
   display: inline-block;
 }
+
+.legend-regeneration-gradient {
+  height: 13px;
+  border-radius: 2px;
+  background: linear-gradient(to right in srgb, rgb(231 225 169), rgb(33 91 59));
+}
+
+.legend-regeneration-endpoints {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+  color: #444;
+  font-size: 12px;
+}

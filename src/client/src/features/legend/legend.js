@@ -90,6 +90,14 @@ export function createLegendPanel({ root, store }) {
             classes.append(entry);
           }
           item.append(classes);
+        } else if (type.valueType === 'regeneration_potential_moesm2') {
+          const scale = document.createElement('div');
+          scale.className = 'legend-regeneration-scale';
+          scale.innerHTML = `
+            <div class="legend-regeneration-gradient" aria-hidden="true"></div>
+            <div class="legend-regeneration-endpoints"><span>0</span><span>81</span></div>
+          `;
+          item.append(scale);
         } else if (!serviceUrl) {
           const error = document.createElement('p');
           error.className = 'legend-message';

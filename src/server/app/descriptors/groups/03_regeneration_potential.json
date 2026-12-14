@@ -13,9 +13,10 @@
         "en": "Natural regeneration capacity"
       },
       "visible": false,
-      "selectedType": "regeneration_potential",
+      "selectedType": "regeneration_potential_moesm2",
       "types": [
-        "regeneration_potential"
+        "regeneration_potential_moesm2",
+        "regeneration_potential_moesm3"
       ]
     }
   ]
