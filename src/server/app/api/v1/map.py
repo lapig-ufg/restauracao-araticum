@@ -1,4 +1,6 @@
 import json
+from collections.abc import AsyncIterator
+from contextlib import aclosing
 from typing import Annotated, Any
 
 from fastapi import (
@@ -256,6 +258,60 @@ async def download_climate_geojson(
     )
 
 
+async def download_regeneration_geojson(
+    database: DatabaseClient, value_type: str, filename: str
+) -> StreamingResponse:
+    if not database.is_connected("general"):
+        raise HTTPException(503, "O banco de potencial de regeneração está indisponível.")
+
+    exists = await database.fetchval(
+        "general",
+        """
+        SELECT EXISTS (
+            SELECT FROM public.potencial_regeneracao_2026 WHERE arquivo = $1
+        )
+        """,
+        filename,
+    )
+    if not exists:
+        raise HTTPException(404, "Não há dados para o modelo de regeneração selecionado.")
+
+    async def stream() -> AsyncIterator[bytes]:
+        rows = database.iterate(
+            "general",
+            """
+            SELECT json_build_object(
+                'type', 'Feature',
+                'geometry', ST_AsGeoJSON(ST_Transform(geometry, 4326))::json,
+                'properties', json_strip_nulls(json_build_object(
+                    'gid', gid, 'arquivo', arquivo, 'valor', valor, 'classe', classe
+                ))
+            )::text AS feature
+            FROM public.potencial_regeneracao_2026
+            WHERE arquivo = $1
+            ORDER BY gid
+            """,
+            filename,
+        )
+        yield b'{"type":"FeatureCollection","features":[\n'
+        buffer = bytearray()
+        separator = b""
+        async with aclosing(rows):
+            async for row in rows:
+                buffer.extend(separator + row["feature"].encode())
+                separator = b",\n"
+                if len(buffer) >= 64 * 1024:
+                    yield bytes(buffer)
+                    buffer.clear()
+        yield bytes(buffer) + b"\n]}"
+
+    return StreamingResponse(
+        stream(),
+        media_type="application/geo+json",
+        headers={"Content-Disposition": f'attachment; filename="{value_type}.geojson"'},
+    )
+
+
 @router.post(
     "/download",
     response_model=None,
@@ -285,6 +341,9 @@ async def download_map_layer(
     layer = payload["layer"]
     if payload["typeDownload"] == "geojson":
         value_type = layer["valueType"]
+        filename = service.regeneration_download_file(value_type)
+        if filename:
+            return await download_regeneration_geojson(database, value_type, filename)
         species = service.climate_download_species(value_type)
         if species is None:
             raise HTTPException(422, "GeoJSON indisponível para a camada selecionada.")

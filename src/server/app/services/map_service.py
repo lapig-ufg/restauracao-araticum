@@ -163,6 +163,10 @@ class MapService:
         config = self._load_json(self.descriptors_path / "downloads.json")
         return config["layers"].get(value_type, {}).get("climateSpecies")
 
+    def regeneration_download_file(self, value_type: str) -> str | None:
+        config = self._load_json(self.descriptors_path / "downloads.json")
+        return config["layers"].get(value_type, {}).get("regenerationFile")
+
     def _apply_download_config(
         self,
         index: dict[

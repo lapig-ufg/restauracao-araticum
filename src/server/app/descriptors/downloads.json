@@ -219,6 +219,18 @@
         "raster": false,
         "geojson": true
       }
+    },
+    "regeneration_potential_moesm2": {
+      "regenerationFile": "10661_2023_11606_MOESM2_ESM.tif",
+      "formats": {
+        "geojson": true
+      }
+    },
+    "regeneration_potential_moesm3": {
+      "regenerationFile": "10661_2023_11606_MOESM3_ESM.tif",
+      "formats": {
+        "geojson": true
+      }
     }
   }
 }

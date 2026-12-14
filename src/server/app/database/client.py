@@ -1,3 +1,4 @@
+from collections.abc import AsyncIterator
 from typing import Any, Literal
 
 import asyncpg
@@ -51,6 +52,17 @@ class DatabaseClient:
             rows = await connection.fetch(query, *args)
 
         return [dict(row) for row in rows]
+
+    async def iterate(
+        self,
+        database: DatabaseName,
+        query: str,
+        *args: Any,
+    ) -> AsyncIterator[asyncpg.Record]:
+        async with self._get_pool(database).acquire() as connection:
+            async with connection.transaction(readonly=True):
+                async for row in connection.cursor(query, *args):
+                    yield row
 
     async def fetchrow(
         self,
