@@ -13,10 +13,10 @@
         "en": "Road Network"
       },
       "visible": false,
-      "selectedType": "pa_br_rodovias_dnit",
+      "selectedType": "pa_br_rodovias_dnit_2026",
       "types": [
-        "pa_br_rodovias_dnit",
-        "pa_br_estradas_osm"
+        "pa_br_rodovias_dnit_2026",
+        "pa_br_estradas_osm_2026"
       ]
     }
   ]
